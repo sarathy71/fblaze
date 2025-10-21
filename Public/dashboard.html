@@ -21,14 +21,21 @@
 
   <!-- Top Nav -->
   <div class="top-header">
-    <div class="nav-left">🌐</div>
-    <div class="nav-title">Dashboard <span class="new-badge">(New!)</span></div>
-    <div class="nav-right">
-      <input type="text" id="navbarSearch" placeholder="Search CertQuest..." />
-      <span class="search-icon" id="navbarSearchIcon">🔍</span>
-      <div id="searchDropdown"></div>
+        <div class="flex">
+            <div class="hamburger_menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div class="nav-left">🌐</div>
+        </div>
+        <div class="nav-title">Dashboard <span class="new-badge">(New!)</span></div>
+        <div class="nav-right">
+            <input type="text" id="navbarSearch" placeholder="Search CertQuest..." />
+            <span class="search-icon" id="navbarSearchIcon">🔍</span>
+            <div id="searchDropdown"></div>
+        </div>
     </div>
-  </div>
 
   <div class="main-layout">
     <!-- Sidebar -->
@@ -712,7 +719,116 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Function to load approved workspace members
+   document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerMenu = document.querySelector('.hamburger_menu');
+            const sidebar = document.querySelector('.sidebar');
+            const mainLayout = document.querySelector('.main-layout');
 
+            // Create overlay element
+            const overlay = document.createElement('div');
+            // overlay.className = 'sidebar-overlay';
+            // document.body.appendChild(overlay);
+
+            // Toggle sidebar function
+            function toggleSidebar() {
+                hamburgerMenu.classList.toggle('active');
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+                mainLayout.classList.toggle('sidebar-open');
+
+                // Prevent body scroll when sidebar is open on mobile
+                if (sidebar.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Close sidebar function
+            function closeSidebar() {
+                hamburgerMenu.classList.remove('active');
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                mainLayout.classList.remove('sidebar-open');
+                document.body.style.overflow = '';
+            }
+
+            // Hamburger click event
+            if (hamburgerMenu) {
+                hamburgerMenu.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    toggleSidebar();
+                });
+            }
+
+            // Overlay click event - close sidebar
+            overlay.addEventListener('click', closeSidebar);
+
+            // Close sidebar when clicking a nav link on mobile
+            const navLinks = sidebar.querySelectorAll('.nav-icons a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    // Only close on mobile/tablet
+                    if (window.innerWidth <= 1024) {
+                        closeSidebar();
+                    }
+                });
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                // Close sidebar when resizing to desktop
+                if (window.innerWidth > 1024) {
+                    closeSidebar();
+                }
+            });
+
+            // Close sidebar on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                    closeSidebar();
+                }
+            });
+
+            // Prevent clicks inside sidebar from closing it
+            if (sidebar) {
+                sidebar.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                });
+            }
+        });
+
+        // Optional: Add swipe gesture support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function (e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', function (e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const sidebar = document.querySelector('.sidebar');
+            const swipeThreshold = 50;
+
+            // Swipe right to open (from left edge)
+            if (touchStartX < 50 && touchEndX - touchStartX > swipeThreshold) {
+                if (!sidebar.classList.contains('active')) {
+                    document.querySelector('.hamburger_menu').click();
+                }
+            }
+
+            // Swipe left to close
+            if (touchStartX - touchEndX > swipeThreshold) {
+                if (sidebar.classList.contains('active')) {
+                    document.querySelector('.hamburger_menu').click();
+                }
+            }
+        }
 
   </script>
     </body>

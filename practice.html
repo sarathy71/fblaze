@@ -1,151 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CertQuest Dashboard</title>
   <link rel="stylesheet" href="practice.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/feather-icons"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
+
 <body>
 
   <!-- Top Nav -->
   <div class="top-header">
-    <div class="nav-left">🌐</div>
-    <div class="nav-title"><div class="nav-pills">
-    <a class="nav-pill" href="Public/Competitions/competition.html">Your Journey</a>
-    <a class="nav-pill active" href="/practice.html">Practice Hub</a>
-    <a class="nav-pill" href="/statistics.html">Your Statistics</a>
-  </div></div>
+    <div class="flex">
+      <div class="hamburger_menu">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="nav-left">🌐</div>
+    </div>
+    <div class="nav-title">
+      <div class="nav-pills">
+        <a class="nav-pill" href="Public/Competitions/competition.html">Your Journey</a>
+        <a class="nav-pill active" href="/practice.html">Practice Hub</a>
+        <a class="nav-pill " href="/statistics.html">Your Statistics</a>
+      </div>
+    </div>
     <div class="nav-right">
-  <input type="text" id="navbarSearch" placeholder="Search CertQuest..." />
-  <span class="search-icon" id="navbarSearchIcon">🔍</span>
-  <div id="searchDropdown"></div>
-</div>
+      <input type="text" id="navbarSearch" placeholder="Search CertQuest..." />
+      <span class="search-icon" id="navbarSearchIcon">🔍</span>
+      <div id="searchDropdown"></div>
+    </div>
   </div>
+
 
   <!-- Section Header -->
-<div class="section-header-background glassmorphic">
-  <!-- Competition header -->
+  <div class="section-header-background glassmorphic">
+    <!-- Competition header -->
 
-<!-- Add these blobs to your HTML body -->
-<div class="gradient-blob-1"></div>
-<div class="gradient-blob-2"></div>
-  <!-- Main title - Canva style -->
-  <h1 class="main-title">What will you practice today?</h1>
+    <!-- Add these blobs to your HTML body -->
+    <div class="gradient-blob-1"></div>
+    <div class="gradient-blob-2"></div>
+    <!-- Main title - Canva style -->
+    <h1 class="main-title">What will you practice today?</h1>
 
-<div class="search-section">
-  <div class="search-container">
-    <input type="text" placeholder="Search practice materials, topics and more..." class="main-search">
-    <span class="search-icon">🔍</span>
+    <div class="search-section">
+      <div class="search-container">
+        <input type="text" placeholder="Search practice materials, topics and more..." class="main-search">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <!-- Question tabs -->
+    <div class="question-tabs glassmorphic">
+      <div class="tab active" onclick="selectTab(this)">Resources</div>
+      <div class="tab" onclick="selectTab(this)">Create</div>
+      <div class="tab" onclick="selectTab(this)">Judging</div>
+    </div>
+
+
   </div>
-</div>
 
-  <!-- Question tabs -->
-  <div class="question-tabs glassmorphic">
-    <div class="tab active" onclick="selectTab(this)">Resources</div>
-    <div class="tab" onclick="selectTab(this)">Create</div> 
-    <div class="tab" onclick="selectTab(this)">Judging</div> 
-  </div>
-
-  
-</div>
-
-<!-- Search bar section (optional - can be integrated into header) -->
+  <!-- Search bar section (optional - can be integrated into header) -->
 
 
   <div class="main-layout">
     <!-- Sidebar -->
-      <aside class="sidebar">
+    <aside class="sidebar">
       <div class="logo">CQ</div>
       <ul class="nav-icons">
-  <li>
-     <a href="/Public/home.html">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 3L20 9V21H15V15H9V21H4V9L12 3Z" fill="#3b82f6" fill-opacity="0.3"/>
-      <path d="M12 3L4 9V21H9V15H15V21H20V9L12 3Z" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linejoin="round"/>
-      <rect x="10" y="17" width="4" height="4" fill="#3b82f6"/>
-      <rect x="6" y="11" width="2" height="2" fill="#3b82f6"/>
-      <rect x="16" y="11" width="2" height="2" fill="#3b82f6"/>
-    </svg>
-    
-    <span class="nav-label">Home</span>
-     </a>
-  </li>
-  <li>
-  <a href="#" onclick="openNotificationsOnHome(); return false;">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- Bell body main fill -->
-    <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" fill="#3b82f6" fill-opacity="0.3"/>
-    <!-- Bell body lighter overlay -->
-    <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 12 6 15 6 15H18C18 15 18 12 18 8Z" fill="#3b82f6" fill-opacity="0.2"/>
-    <!-- Bell outline -->
-    <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="#3b82f6" stroke-width="2" fill="none"/>
-    <!-- Bell clapper -->
-    <circle cx="12" cy="8" r="1" fill="#3b82f6"/>
-    <!-- Sound waves -->
-    <path d="M19 4L20 3" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-    <path d="M20.5 6.5L22 6" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
-    <path d="M5 4L4 3" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-    <path d="M3.5 6.5L2 6" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
-    <!-- Bottom notification indicator -->
-    <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <span class="nav-label">Notifications</span>
-</a>
-</li>
-  <li>
-    <a href="/practice.html">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="12" r="9" fill="#3b82f6" fill-opacity="0.3"/>
-      <circle cx="12" cy="12" r="6" fill="#3b82f6" fill-opacity="0.2"/>
-      <circle cx="12" cy="12" r="9" stroke="#3b82f6" stroke-width="2" fill="none"/>
-      <circle cx="12" cy="12" r="6" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
-      <circle cx="12" cy="12" r="3" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
-      <circle cx="12" cy="12" r="1.5" fill="#3b82f6"/>
-      <path d="M16 8L12 12L16 8Z" fill="#3b82f6"/>
-      <line x1="16" y1="8" x2="19" y2="5" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <span class="nav-label">Practice</span>
-    </a>
-  </li>
-  <li>
-    <a href="/Public/Forum/forum.html">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 6C8 4.89543 8.89543 4 10 4H18C19.1046 4 20 4.89543 20 6V12C20 13.1046 19.1046 14 18 14H12L8 18V6Z" fill="#3b82f6" fill-opacity="0.3"/>
-      <path d="M4 10C4 8.89543 4.89543 8 6 8H8V16L4 20V12C4 11.4477 4.44772 11 5 11C4.44772 11 4 10.5523 4 10Z" fill="#3b82f6" fill-opacity="0.2"/>
-      <path d="M8 6C8 4.89543 8.89543 4 10 4H18C19.1046 4 20 4.89543 20 6V12C20 13.1046 19.1046 14 18 14H12L8 18V6Z" stroke="#3b82f6" stroke-width="2" fill="none"/>
-      <path d="M4 10C4 8.89543 4.89543 8 6 8H8V16L4 20V12C4 11.4477 4.44772 11 5 11C4.44772 11 4 10.5523 4 10Z" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
-      <line x1="11" y1="8" x2="17" y2="8" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="11" y1="10" x2="15" y2="10" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-    <span class="nav-label">Forum</span>
-    </a>
-  </li>
-  <li>
-     <a href="/Public/Calendar/calendar.html">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="3" y="6" width="18" height="15" rx="2" fill="#3b82f6" fill-opacity="0.3"/>
-      <rect x="3" y="6" width="18" height="4" rx="2" fill="#3b82f6" fill-opacity="0.2"/>
-      <rect x="3" y="6" width="18" height="15" rx="2" stroke="#3b82f6" stroke-width="2" fill="none"/>
-      <line x1="7" y1="3" x2="7" y2="7" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="3" x2="17" y2="7" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
-      <line x1="3" y1="10" x2="21" y2="10" stroke="#3b82f6" stroke-width="1" opacity="0.5"/>
-      <line x1="7.5" y1="10" x2="7.5" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3"/>
-      <line x1="12" y1="10" x2="12" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3"/>
-      <line x1="16.5" y1="10" x2="16.5" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3"/>
-      <circle cx="9" cy="13" r="1" fill="#3b82f6"/>
-      <circle cx="15" cy="16" r="1" fill="#3b82f6"/>
-      <circle cx="12" cy="18" r="1" fill="#3b82f6"/>
-    </svg>
-    <span class="nav-label">Calendar</span>
-     </a>
-  </li>
-</ul>
+        <li>
+          <a href="/Public/home.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L20 9V21H15V15H9V21H4V9L12 3Z" fill="#3b82f6" fill-opacity="0.3" />
+              <path d="M12 3L4 9V21H9V15H15V21H20V9L12 3Z" stroke="#3b82f6" stroke-width="2" fill="none"
+                stroke-linejoin="round" />
+              <rect x="10" y="17" width="4" height="4" fill="#3b82f6" />
+              <rect x="6" y="11" width="2" height="2" fill="#3b82f6" />
+              <rect x="16" y="11" width="2" height="2" fill="#3b82f6" />
+            </svg>
+
+            <span class="nav-label">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="openNotificationsOnHome(); return false;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bell body main fill -->
+              <path
+                d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+                fill="#3b82f6" fill-opacity="0.3" />
+              <!-- Bell body lighter overlay -->
+              <path
+                d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 12 6 15 6 15H18C18 15 18 12 18 8Z"
+                fill="#3b82f6" fill-opacity="0.2" />
+              <!-- Bell outline -->
+              <path
+                d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+                stroke="#3b82f6" stroke-width="2" fill="none" />
+              <!-- Bell clapper -->
+              <circle cx="12" cy="8" r="1" fill="#3b82f6" />
+              <!-- Sound waves -->
+              <path d="M19 4L20 3" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+              <path d="M20.5 6.5L22 6" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.3" />
+              <path d="M5 4L4 3" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+              <path d="M3.5 6.5L2 6" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" opacity="0.3" />
+              <!-- Bottom notification indicator -->
+              <path
+                d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"
+                stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="nav-label">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="/practice.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" fill="#3b82f6" fill-opacity="0.3" />
+              <circle cx="12" cy="12" r="6" fill="#3b82f6" fill-opacity="0.2" />
+              <circle cx="12" cy="12" r="9" stroke="#3b82f6" stroke-width="2" fill="none" />
+              <circle cx="12" cy="12" r="6" stroke="#3b82f6" stroke-width="1.5" fill="none" />
+              <circle cx="12" cy="12" r="3" stroke="#3b82f6" stroke-width="1.5" fill="none" />
+              <circle cx="12" cy="12" r="1.5" fill="#3b82f6" />
+              <path d="M16 8L12 12L16 8Z" fill="#3b82f6" />
+              <line x1="16" y1="8" x2="19" y2="5" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="nav-label">Practice</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Public/Forum/forum.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M8 6C8 4.89543 8.89543 4 10 4H18C19.1046 4 20 4.89543 20 6V12C20 13.1046 19.1046 14 18 14H12L8 18V6Z"
+                fill="#3b82f6" fill-opacity="0.3" />
+              <path d="M4 10C4 8.89543 4.89543 8 6 8H8V16L4 20V12C4 11.4477 4.44772 11 5 11C4.44772 11 4 10.5523 4 10Z"
+                fill="#3b82f6" fill-opacity="0.2" />
+              <path
+                d="M8 6C8 4.89543 8.89543 4 10 4H18C19.1046 4 20 4.89543 20 6V12C20 13.1046 19.1046 14 18 14H12L8 18V6Z"
+                stroke="#3b82f6" stroke-width="2" fill="none" />
+              <path d="M4 10C4 8.89543 4.89543 8 6 8H8V16L4 20V12C4 11.4477 4.44772 11 5 11C4.44772 11 4 10.5523 4 10Z"
+                stroke="#3b82f6" stroke-width="1.5" fill="none" />
+              <line x1="11" y1="8" x2="17" y2="8" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="11" y1="10" x2="15" y2="10" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="nav-label">Forum</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Public/Calendar/calendar.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="6" width="18" height="15" rx="2" fill="#3b82f6" fill-opacity="0.3" />
+              <rect x="3" y="6" width="18" height="4" rx="2" fill="#3b82f6" fill-opacity="0.2" />
+              <rect x="3" y="6" width="18" height="15" rx="2" stroke="#3b82f6" stroke-width="2" fill="none" />
+              <line x1="7" y1="3" x2="7" y2="7" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+              <line x1="17" y1="3" x2="17" y2="7" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+              <line x1="3" y1="10" x2="21" y2="10" stroke="#3b82f6" stroke-width="1" opacity="0.5" />
+              <line x1="7.5" y1="10" x2="7.5" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3" />
+              <line x1="12" y1="10" x2="12" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3" />
+              <line x1="16.5" y1="10" x2="16.5" y2="21" stroke="#3b82f6" stroke-width="1" opacity="0.3" />
+              <circle cx="9" cy="13" r="1" fill="#3b82f6" />
+              <circle cx="15" cy="16" r="1" fill="#3b82f6" />
+              <circle cx="12" cy="18" r="1" fill="#3b82f6" />
+            </svg>
+            <span class="nav-label">Calendar</span>
+          </a>
+        </li>
+      </ul>
     </aside>
 
     <!-- Sub Sidebar -->
@@ -155,7 +182,7 @@
         <span class="dots">⋯</span>
       </div>
       <div class="sub-nav-wrapper">
-        <ul class="sub-nav"> 
+        <ul class="sub-nav">
           <li><a class="link" href="Public/Competitions/competition.html">Your Journey</a></li>
           <li class="active"><a href="/practice.html" class="link">Practice Hub</a></li>
           <li><a href="/statistics.html" class="link">Your Statistics</a></li>
@@ -163,275 +190,276 @@
       </div>
     </aside>
   </div>
-<div class="content">
+  <div class="content">
     <section class="challenge-card">
-        <div class="challenge-header">
-          <div class="challenge-info">
-            <h2>FBLA Competitions Challenge</h2>
-            <p>Compete against other competitions in a bracket style tournament match to see who the best competition is!</p>
-            <button class="deadline-badge" onclick="toggleCompete()">Compete</button>
-          </div>
+      <div class="challenge-header">
+        <div class="challenge-info">
+          <h2>FBLA Competitions Challenge</h2>
+          <p>Compete against other competitions in a bracket style tournament match to see who the best competition is!
+          </p>
+          <button class="deadline-badge" onclick="toggleCompete()">Compete</button>
         </div>
-      </section>
-    
-      <div class="cards">
-        <h3 class="studied">Recently studied <a href="flashcard.html" class="study">See all studied</a></h3>
       </div>
-        
-       
-      <!-- 📚 Assigned Section -->
-      <section class="faq-wrapper">
-        <div class="faq-category"><strong>Learning Zone</strong></div>
-        <div class="accordion">
-      
-         
-          
-         <div class="accordion-item">
-  <button class="accordion-toggle" onclick="toggleAccordion(this)">
-    <span class="accordion-label">Your Incomplete Assignments</span>
-    <i data-feather="chevron-down" class="chevron-icon"></i>
-  </button>
-  <div class="accordion-content hidden" id="incompleteAssignments">
-    <p class="empty-msg">Loading assignments...</p>
-  </div>
-</div>
+    </section>
 
-
-          <div class="accordion-item">
-            <button class="accordion-toggle" onclick="toggleAccordion(this)">
-              <span class="accordion-label">Speaking Practice</span>
-              <i data-feather="chevron-down" class="chevron-icon"></i>
-            </button>
-            <div class="accordion-content hidden">
-                written
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <button class="accordion-toggle" onclick="toggleAccordion(this)">
-              <span class="accordion-label">Case Study Practice</span>
-              <i data-feather="chevron-down" class="chevron-icon"></i>
-            </button>
-            <div class="accordion-content hidden">
-                written
-            </div>
-          </div>
-      
-        </div>
-      </section>
-      <br>
-      
-</div>
-
-<!-- Flashcard Modal -->
-<div id="flashcardModal" class="modal" style="display:none;">
-  <div class="modal-content">
-    <span class="close" onclick="closeFlashcardModal()">&times;</span>
-    <div class="modal-header">
-      <h2>Your Flashcard Decks</h2>
-      <div class="competency-filter" id="competencyFilter"></div>
+    <div class="cards">
+      <h3 class="studied">Recently studied <a href="flashcard.html" class="study">See all studied</a></h3>
     </div>
-    <div class="flashcard-view">
-      <div class="flashcard-controls">
-        <button id="prevCard">← Previous</button>
-        <span id="cardCounter">1/10</span>
-        <button id="nextCard">Next →</button>
-      </div>
-      <div class="flashcard" id="currentFlashcard">
-        <div class="flashcard-front">
-          <h3>Loading flashcards...</h3>
+
+
+    <!-- 📚 Assigned Section -->
+    <section class="faq-wrapper">
+      <div class="faq-category"><strong>Learning Zone</strong></div>
+      <div class="accordion">
+
+
+
+        <div class="accordion-item">
+          <button class="accordion-toggle" onclick="toggleAccordion(this)">
+            <span class="accordion-label">Your Incomplete Assignments</span>
+            <i data-feather="chevron-down" class="chevron-icon"></i>
+          </button>
+          <div class="accordion-content hidden" id="incompleteAssignments">
+            <p class="empty-msg">Loading assignments...</p>
+          </div>
         </div>
-        <div class="flashcard-back hidden">
-          <p>Answer will appear here</p>
+
+
+        <div class="accordion-item">
+          <button class="accordion-toggle" onclick="toggleAccordion(this)">
+            <span class="accordion-label">Speaking Practice</span>
+            <i data-feather="chevron-down" class="chevron-icon"></i>
+          </button>
+          <div class="accordion-content hidden">
+            written
+          </div>
         </div>
+
+        <div class="accordion-item">
+          <button class="accordion-toggle" onclick="toggleAccordion(this)">
+            <span class="accordion-label">Case Study Practice</span>
+            <i data-feather="chevron-down" class="chevron-icon"></i>
+          </button>
+          <div class="accordion-content hidden">
+            written
+          </div>
+        </div>
+
       </div>
-      <div class="flashcard-actions">
-        <button class="difficulty-btn easy" onclick="rateDifficulty('easy')">Easy</button>
-        <button class="difficulty-btn medium" onclick="rateDifficulty('medium')">Medium</button>
-        <button class="difficulty-btn hard" onclick="rateDifficulty('hard')">Hard</button>
+    </section>
+    <br>
+
+  </div>
+
+  <!-- Flashcard Modal -->
+  <div id="flashcardModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="closeFlashcardModal()">&times;</span>
+      <div class="modal-header">
+        <h2>Your Flashcard Decks</h2>
+        <div class="competency-filter" id="competencyFilter"></div>
+      </div>
+      <div class="flashcard-view">
+        <div class="flashcard-controls">
+          <button id="prevCard">← Previous</button>
+          <span id="cardCounter">1/10</span>
+          <button id="nextCard">Next →</button>
+        </div>
+        <div class="flashcard" id="currentFlashcard">
+          <div class="flashcard-front">
+            <h3>Loading flashcards...</h3>
+          </div>
+          <div class="flashcard-back hidden">
+            <p>Answer will appear here</p>
+          </div>
+        </div>
+        <div class="flashcard-actions">
+          <button class="difficulty-btn easy" onclick="rateDifficulty('easy')">Easy</button>
+          <button class="difficulty-btn medium" onclick="rateDifficulty('medium')">Medium</button>
+          <button class="difficulty-btn hard" onclick="rateDifficulty('hard')">Hard</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/meilisearch@latest/dist/bundles/meilisearch.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/meilisearch@latest/dist/bundles/meilisearch.umd.min.js"></script>
 
-<script>
+  <script>
 
     const firebaseConfig = {
-    apiKey: "AIzaSyDGYp9sBwOWBdu9W46Q6XFp9zfLCrEsaO4",
-    authDomain: "certquest-94959.firebaseapp.com",
-    projectId: "certquest-94959",
-    storageBucket: "certquest-94959.appspot.com",
-    messagingSenderId: "323956529033",
-    appId: "1:323956529033:web:e9c9c6a3c7668b8a72f358",
-    measurementId: "G-F5JHTGGN6K"
-  };
+      apiKey: "AIzaSyDGYp9sBwOWBdu9W46Q6XFp9zfLCrEsaO4",
+      authDomain: "certquest-94959.firebaseapp.com",
+      projectId: "certquest-94959",
+      storageBucket: "certquest-94959.appspot.com",
+      messagingSenderId: "323956529033",
+      appId: "1:323956529033:web:e9c9c6a3c7668b8a72f358",
+      measurementId: "G-F5JHTGGN6K"
+    };
 
- const competencyIcons = {
-  'Business Communication': '💬',
-  'Marketing': '📈',
-  'Accounting': '💰',
-  'Economics': '📊',
-  'Management': '👥',
-  'Parliamentary Procedure': '⚖️',
-  'Business Ethics': '🤝',
-  'Finance': '💳',
-  'Entrepreneurship': '🚀',
-  'General': '📚'
-};
+    const competencyIcons = {
+      'Business Communication': '💬',
+      'Marketing': '📈',
+      'Accounting': '💰',
+      'Economics': '📊',
+      'Management': '👥',
+      'Parliamentary Procedure': '⚖️',
+      'Business Ethics': '🤝',
+      'Finance': '💳',
+      'Entrepreneurship': '🚀',
+      'General': '📚'
+    };
 
-const competitionTypes = {
-  'written': '📝',
-  'speaking': '🎤', 
-  'case': '💼'
-};
-
-
-
-  // Initialize Firebase
-  const app = firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
-let recentlyStudiedDecks = [];
-let currentDeck = null;
-let currentCardIndex = 0;
-let isFlipped = false;
-let timer; // For quiz timer
+    const competitionTypes = {
+      'written': '📝',
+      'speaking': '🎤',
+      'case': '💼'
+    };
 
 
 
-// Close flashcard modal
-function closeFlashcardModal() {
-  document.getElementById('flashcardModal').style.display = 'none';
-  currentDeck = null;
-  currentCardIndex = 0;
-  isFlipped = false;
-}
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let recentlyStudiedDecks = [];
+    let currentDeck = null;
+    let currentCardIndex = 0;
+    let isFlipped = false;
+    let timer; // For quiz timer
 
-function openNotificationsOnHome() {
-    // Set a flag in sessionStorage (gets cleared when browser is closed)
-    sessionStorage.setItem('openNotifications', 'true');
-    // Navigate to home page - CHANGE THIS PATH to match your structure
-    window.location.href = 'public/home.html';
-}
 
-// Show current flashcard
-function showCurrentFlashcard() {
-  if (!currentDeck || !currentDeck.cards.length) return;
-  
-  const card = currentDeck.cards[currentCardIndex];
-  const flashcardElement = document.getElementById('currentFlashcard');
-  const counterElement = document.getElementById('cardCounter');
-  
-  // Update counter
-  counterElement.textContent = `${currentCardIndex + 1}/${currentDeck.cards.length}`;
-  
-  // Reset flip state
-  isFlipped = false;
-  flashcardElement.classList.remove('flipped');
-  
-  // Update card content
-  flashcardElement.querySelector('.flashcard-front h3').textContent = card.question;
-  flashcardElement.querySelector('.flashcard-back p').innerHTML = `
+
+    // Close flashcard modal
+    function closeFlashcardModal() {
+      document.getElementById('flashcardModal').style.display = 'none';
+      currentDeck = null;
+      currentCardIndex = 0;
+      isFlipped = false;
+    }
+
+    function openNotificationsOnHome() {
+      // Set a flag in sessionStorage (gets cleared when browser is closed)
+      sessionStorage.setItem('openNotifications', 'true');
+      // Navigate to home page - CHANGE THIS PATH to match your structure
+      window.location.href = 'public/home.html';
+    }
+
+    // Show current flashcard
+    function showCurrentFlashcard() {
+      if (!currentDeck || !currentDeck.cards.length) return;
+
+      const card = currentDeck.cards[currentCardIndex];
+      const flashcardElement = document.getElementById('currentFlashcard');
+      const counterElement = document.getElementById('cardCounter');
+
+      // Update counter
+      counterElement.textContent = `${currentCardIndex + 1}/${currentDeck.cards.length}`;
+
+      // Reset flip state
+      isFlipped = false;
+      flashcardElement.classList.remove('flipped');
+
+      // Update card content
+      flashcardElement.querySelector('.flashcard-front h3').textContent = card.question;
+      flashcardElement.querySelector('.flashcard-back p').innerHTML = `
     <strong>Correct Answer:</strong> ${card.answer}<br>
     ${card.userAnswer ? `<strong>Your Answer:</strong> ${card.userAnswer}` : ''}
   `;
-  
-  // Add click to flip
-  flashcardElement.onclick = () => {
-    isFlipped = !isFlipped;
-    flashcardElement.classList.toggle('flipped');
-  };
-}
 
-async function loadCompetitionName() {
-  try {
-    const user = firebase.auth().currentUser;
-    
-    if (!user) {
-      console.log('No user authenticated, waiting...');
-      return;
+      // Add click to flip
+      flashcardElement.onclick = () => {
+        isFlipped = !isFlipped;
+        flashcardElement.classList.toggle('flipped');
+      };
     }
-    
-    const userId = user.uid;
-    console.log('🔥 Loading competition for user:', userId);
-    
-    // Get user document
-    const userDoc = await db.collection('users').doc(userId).get();
-    
-    if (!userDoc.exists) {
-      console.log('User document not found');
-      document.getElementById('comp').textContent = 'User not found';
-      return;
-    }
-    
-    const userData = userDoc.data();
-    const competitions = userData.competitions;
-    
-    // DEBUG: Log the entire competitions array
-    console.log('🔍 DEBUG - Full competitions array:', competitions);
-    console.log('🔍 DEBUG - Type of first competition:', typeof competitions[0]);
-    console.log('🔍 DEBUG - First competition value:', competitions[0]);
-    
-    if (!competitions || competitions.length === 0) {
-      document.getElementById('comp').textContent = 'No competition assigned';
-      return;
-    }
-    
-    const competitionValue = competitions[0];
-    
-    // If it looks like a name string, use it directly
-    if (typeof competitionValue === 'string' && competitionValue.length > 0) {
-      console.log('✅ Using competition name directly:', competitionValue);
-      document.getElementById('comp').textContent = competitionValue;
-      return;
-    }
-    
-    // Otherwise try to look it up as a document ID
-    console.log('🔥 Looking for competition as document ID:', competitionValue);
-    const competitionDoc = await db.collection('competitions').doc(competitionValue).get();
-    
-    if (!competitionDoc.exists) {
-      console.log('❌ Competition document not found:', competitionValue);
-      document.getElementById('comp').textContent = 'Competition not found';
-      return;
-    }
-    
-    const competitionData = competitionDoc.data();
-    const competitionName = competitionData.name || 'Unnamed Competition';
-    
-    console.log('✅ Found competition name:', competitionName);
-    document.getElementById('comp').textContent = competitionName;
-    
-  } catch (error) {
-    console.error('❌ Error:', error);
-    document.getElementById('comp').textContent = 'Error loading';
-  }
-}
 
-// Make sure this runs AFTER authentication
-firebase.auth().onAuthStateChanged(user => {
-  if (user) {
-    console.log('🔥 User authenticated, loading competition...');
-    loadCompetitionName();
-    loadIncompleteAssignments();
-    loadRecentlyStudiedDecks();
-  }
-});
-// Call when auth state changes
-firebase.auth().onAuthStateChanged(user => {
-  if (user) {
-    loadCompetitionName();
-  }
-});
+    async function loadCompetitionName() {
+      try {
+        const user = firebase.auth().currentUser;
+
+        if (!user) {
+          console.log('No user authenticated, waiting...');
+          return;
+        }
+
+        const userId = user.uid;
+        console.log('🔥 Loading competition for user:', userId);
+
+        // Get user document
+        const userDoc = await db.collection('users').doc(userId).get();
+
+        if (!userDoc.exists) {
+          console.log('User document not found');
+          document.getElementById('comp').textContent = 'User not found';
+          return;
+        }
+
+        const userData = userDoc.data();
+        const competitions = userData.competitions;
+
+        // DEBUG: Log the entire competitions array
+        console.log('🔍 DEBUG - Full competitions array:', competitions);
+        console.log('🔍 DEBUG - Type of first competition:', typeof competitions[0]);
+        console.log('🔍 DEBUG - First competition value:', competitions[0]);
+
+        if (!competitions || competitions.length === 0) {
+          document.getElementById('comp').textContent = 'No competition assigned';
+          return;
+        }
+
+        const competitionValue = competitions[0];
+
+        // If it looks like a name string, use it directly
+        if (typeof competitionValue === 'string' && competitionValue.length > 0) {
+          console.log('✅ Using competition name directly:', competitionValue);
+          document.getElementById('comp').textContent = competitionValue;
+          return;
+        }
+
+        // Otherwise try to look it up as a document ID
+        console.log('🔥 Looking for competition as document ID:', competitionValue);
+        const competitionDoc = await db.collection('competitions').doc(competitionValue).get();
+
+        if (!competitionDoc.exists) {
+          console.log('❌ Competition document not found:', competitionValue);
+          document.getElementById('comp').textContent = 'Competition not found';
+          return;
+        }
+
+        const competitionData = competitionDoc.data();
+        const competitionName = competitionData.name || 'Unnamed Competition';
+
+        console.log('✅ Found competition name:', competitionName);
+        document.getElementById('comp').textContent = competitionName;
+
+      } catch (error) {
+        console.error('❌ Error:', error);
+        document.getElementById('comp').textContent = 'Error loading';
+      }
+    }
+
+    // Make sure this runs AFTER authentication
+    firebase.auth().onAuthStateChanged(user => {
+      if (user) {
+        console.log('🔥 User authenticated, loading competition...');
+        loadCompetitionName();
+        loadIncompleteAssignments();
+        loadRecentlyStudiedDecks();
+      }
+    });
+    // Call when auth state changes
+    firebase.auth().onAuthStateChanged(user => {
+      if (user) {
+        loadCompetitionName();
+      }
+    });
 
 
     // Tab selection + underline animation
     function selectTab(selectedTab) {
       const tabText = selectedTab.textContent.trim();
-  
+
       // Redirect if "Create" is clicked
       if (tabText === "Create") {
         window.location.href = "create.html"; // replace with your correct path
@@ -447,17 +475,17 @@ firebase.auth().onAuthStateChanged(user => {
         window.location.href = "judging.html"; // replace with your correct path
         return;
       }
-  
+
       // Handle in-page tab selection
       const tabs = document.querySelectorAll('.tab');
       tabs.forEach(tab => tab.classList.remove('active'));
       selectedTab.classList.add('active');
-  
+
       const underline = document.querySelector('.tab-underline');
       underline.style.transform = `translateX(${selectedTab.offsetLeft}px)`;
       underline.style.width = `${selectedTab.offsetWidth}px`;
     }
-  
+
     // On page load: position underline
     window.addEventListener('load', () => {
       const activeTab = document.querySelector('.tab.active');
@@ -466,12 +494,12 @@ firebase.auth().onAuthStateChanged(user => {
         underline.style.transform = `translateX(${activeTab.offsetLeft}px)`;
         underline.style.width = `${activeTab.offsetWidth}px`;
       }
-  
+
       feather.replace(); // renders all feather icons
     });
-  
+
     // Accordion toggle logic
-  // ============ MEILISEARCH INTEGRATION ============
+    // ============ MEILISEARCH INTEGRATION ============
     // Meilisearch client setup (adjust if you use a different host)
     const client = new MeiliSearch({ host: 'http://127.0.0.1:7700' });
     const index = client.index('content');
@@ -480,7 +508,7 @@ firebase.auth().onAuthStateChanged(user => {
     const searchIcon = document.getElementById('navbarSearchIcon');
 
     if (searchBox && searchDropdown) {
-      searchBox.addEventListener('input', async function(e) {
+      searchBox.addEventListener('input', async function (e) {
         const query = e.target.value.trim();
         if (!query) {
           searchDropdown.style.display = 'none';
@@ -508,7 +536,7 @@ firebase.auth().onAuthStateChanged(user => {
       });
 
       // Handle result click
-      searchDropdown.addEventListener('click', function(e) {
+      searchDropdown.addEventListener('click', function (e) {
         const target = e.target.closest('.dropdown-result');
         if (target && target.dataset.url) {
           window.location = target.dataset.url;
@@ -516,7 +544,7 @@ firebase.auth().onAuthStateChanged(user => {
       });
 
       // Optional: Allow Enter key to open first result
-      searchBox.addEventListener('keydown', function(e) {
+      searchBox.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && searchDropdown.innerHTML) {
           const first = searchDropdown.querySelector('.dropdown-result');
           if (first && first.dataset.url) {
@@ -526,7 +554,7 @@ firebase.auth().onAuthStateChanged(user => {
       });
 
       // Hide dropdown on outside click
-      document.addEventListener('click', function(e) {
+      document.addEventListener('click', function (e) {
         if (!searchBox.contains(e.target) && !searchDropdown.contains(e.target)) {
           searchDropdown.style.display = 'none';
         }
@@ -540,125 +568,125 @@ firebase.auth().onAuthStateChanged(user => {
       }
     }
     // =========== END MEILISEARCH ============
-function capitalize(word) {
+    function capitalize(word) {
       return word.charAt(0).toUpperCase() + word.slice(1);
     }
 
-async function loadRecentlyStudiedDecks() {
-  console.log('=== Starting loadRecentlyStudiedDecks ===');
-  try {
-    const user = firebase.auth().currentUser;
-    
-    if (!user) {
-      renderEmptyRecentlyStudied();
-      return;
+    async function loadRecentlyStudiedDecks() {
+      console.log('=== Starting loadRecentlyStudiedDecks ===');
+      try {
+        const user = firebase.auth().currentUser;
+
+        if (!user) {
+          renderEmptyRecentlyStudied();
+          return;
+        }
+
+        // Simple query to avoid index issues
+        const assignmentsSnapshot = await db.collection('assignments')
+          .where('to', '==', user.uid)
+          .where('status', '==', 'complete')
+          .limit(10)
+          .get();
+
+        console.log('Completed assignments found:', assignmentsSnapshot.size);
+
+        if (assignmentsSnapshot.empty) {
+          renderEmptyRecentlyStudied();
+          return;
+        }
+
+        // Process assignments to create flashcard decks from missed questions
+        const decksByCompetency = {};
+
+        assignmentsSnapshot.forEach(doc => {
+          const assignment = doc.data();
+
+          // Only process written assignments
+          if (assignment.type !== 'written' || !assignment.detailedAnswers) {
+            return;
+          }
+
+          console.log('Processing written assignment:', assignment.title);
+
+          // Process detailedAnswers array to find incorrect answers
+          assignment.detailedAnswers.forEach((answer) => {
+            // Only add incorrect answers to flashcards
+            if (answer.isCorrect === false) {
+              const competency = answer.competency || 'General';
+
+              if (!decksByCompetency[competency]) {
+                decksByCompetency[competency] = {
+                  cards: [],
+                  lastStudied: assignment.completedAt || new Date()
+                };
+              }
+
+              decksByCompetency[competency].cards.push({
+                question: answer.question,
+                answer: answer.correctAnswer,
+                userAnswer: answer.userAnswer,
+                competency: competency,
+                source: assignment.title || 'Written Practice',
+                difficulty: assignment.difficulty || 'medium'
+              });
+            }
+          });
+        });
+
+        console.log('Final decks created:', Object.keys(decksByCompetency));
+
+        // Store the decks
+        recentlyStudiedDecks = decksByCompetency;
+
+        // Render the decks
+        renderRecentlyStudiedDecks(decksByCompetency);
+
+      } catch (error) {
+        console.error("Error in loadRecentlyStudiedDecks:", error);
+        renderEmptyRecentlyStudied();
+      }
     }
 
-    // Simple query to avoid index issues
-    const assignmentsSnapshot = await db.collection('assignments')
-      .where('to', '==', user.uid)
-      .where('status', '==', 'complete')
-      .limit(10)
-      .get();
+    // Updated renderRecentlyStudiedDecks function
+    function renderRecentlyStudiedDecks(decks) {
+      const container = document.querySelector('.cards');
 
-    console.log('Completed assignments found:', assignmentsSnapshot.size);
-
-    if (assignmentsSnapshot.empty) {
-      renderEmptyRecentlyStudied();
-      return;
-    }
-
-    // Process assignments to create flashcard decks from missed questions
-    const decksByCompetency = {};
-    
-    assignmentsSnapshot.forEach(doc => {
-      const assignment = doc.data();
-      
-      // Only process written assignments
-      if (assignment.type !== 'written' || !assignment.detailedAnswers) {
+      if (!container) {
+        console.error('Cards container not found');
         return;
       }
-      
-      console.log('Processing written assignment:', assignment.title);
-      
-      // Process detailedAnswers array to find incorrect answers
-      assignment.detailedAnswers.forEach((answer) => {
-        // Only add incorrect answers to flashcards
-        if (answer.isCorrect === false) {
-          const competency = answer.competency || 'General';
-          
-          if (!decksByCompetency[competency]) {
-            decksByCompetency[competency] = {
-              cards: [],
-              lastStudied: assignment.completedAt || new Date()
-            };
-          }
-          
-          decksByCompetency[competency].cards.push({
-            question: answer.question,
-            answer: answer.correctAnswer,
-            userAnswer: answer.userAnswer,
-            competency: competency,
-            source: assignment.title || 'Written Practice',
-            difficulty: assignment.difficulty || 'medium'
-          });
-        }
-      });
-    });
 
-    console.log('Final decks created:', Object.keys(decksByCompetency));
-    
-    // Store the decks
-    recentlyStudiedDecks = decksByCompetency;
-    
-    // Render the decks
-    renderRecentlyStudiedDecks(decksByCompetency);
-    
-  } catch (error) {
-    console.error("Error in loadRecentlyStudiedDecks:", error);
-    renderEmptyRecentlyStudied();
-  }
-}
+      const studiedHeader = container.querySelector('.studied');
 
-// Updated renderRecentlyStudiedDecks function
-function renderRecentlyStudiedDecks(decks) {
-  const container = document.querySelector('.cards');
-  
-  if (!container) {
-    console.error('Cards container not found');
-    return;
-  }
-  
-  const studiedHeader = container.querySelector('.studied');
-  
-  // Remove old flashcard deck cards
-  const oldFlashcardDecks = container.querySelectorAll('.flashcard-deck-card');
-  oldFlashcardDecks.forEach(card => card.remove());
+      // Remove old flashcard deck cards
+      const oldFlashcardDecks = container.querySelectorAll('.flashcard-deck-card');
+      oldFlashcardDecks.forEach(card => card.remove());
 
-  if (Object.keys(decks).length === 0) {
-    renderEmptyRecentlyStudied();
-    return;
-  }
+      if (Object.keys(decks).length === 0) {
+        renderEmptyRecentlyStudied();
+        return;
+      }
 
-  // Update the header to show count
-  if (studiedHeader) {
-    const deckCount = Object.keys(decks).length;
-    studiedHeader.innerHTML = `Recently studied (${deckCount} topics) <a href="flashcard.html" class="study">See all studied</a>`;
-  }
+      // Update the header to show count
+      if (studiedHeader) {
+        const deckCount = Object.keys(decks).length;
+        studiedHeader.innerHTML = `Recently studied (${deckCount} topics) <a href="flashcard.html" class="study">See all studied</a>`;
+      }
 
-  // Create flashcard deck cards - show top 3 competencies with most missed questions
-  const sortedDecks = Object.entries(decks)
-    .sort(([,a], [,b]) => b.cards.length - a.cards.length)
-    .slice(0, 3);
+      // Create flashcard deck cards - show top 3 competencies with most missed questions
+      const sortedDecks = Object.entries(decks)
+        .sort(([, a], [, b]) => b.cards.length - a.cards.length)
+        .slice(0, 3);
 
-  sortedDecks.forEach(([competency, deckData]) => {
-    const icon = competencyIcons[competency] || '📚';
-    const cardCount = deckData.cards.length;
-    
-    const deckCard = document.createElement('div');
-    deckCard.className = 'schoolhouse-card flashcard-deck-card';
-    
-    deckCard.innerHTML = `
+      sortedDecks.forEach(([competency, deckData]) => {
+        const icon = competencyIcons[competency] || '📚';
+        const cardCount = deckData.cards.length;
+
+        const deckCard = document.createElement('div');
+        deckCard.className = 'schoolhouse-card flashcard-deck-card';
+
+        deckCard.innerHTML = `
       <div class="card-content">
         <div class="card-header">
           <span class="card-icon">${icon}</span>
@@ -668,99 +696,99 @@ function renderRecentlyStudiedDecks(decks) {
         <a href="#" class="study-deck-link">Study Now →</a>
       </div>
     `;
-    
-    // Add click handler
-    const studyLink = deckCard.querySelector('.study-deck-link');
-    studyLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openFlashcardModal(competency, deckData.cards);
-    });
-    
-    // Insert after the "Recently studied" header
-    if (studiedHeader && studiedHeader.nextElementSibling) {
-      container.insertBefore(deckCard, studiedHeader.nextElementSibling);
-    } else if (studiedHeader) {
-      studiedHeader.insertAdjacentElement('afterend', deckCard);
-    } else {
-      container.appendChild(deckCard);
-    }
-  });
-}
 
-// Render empty state for recently studied
-function renderEmptyRecentlyStudied() {
-  const studiedHeader = document.querySelector('.studied');
-  if (studiedHeader) {
-    studiedHeader.innerHTML = 'Recently studied <a href="flashcard.html" class="study">See all studied →</a>';
-  }
-}
+        // Add click handler
+        const studyLink = deckCard.querySelector('.study-deck-link');
+        studyLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          openFlashcardModal(competency, deckData.cards);
+        });
 
-// Open flashcard modal
-function openFlashcardModal(competency, cards) {
-  try {
-    // Parse cards if they're a string
-    if (typeof cards === 'string') {
-      cards = JSON.parse(cards);
+        // Insert after the "Recently studied" header
+        if (studiedHeader && studiedHeader.nextElementSibling) {
+          container.insertBefore(deckCard, studiedHeader.nextElementSibling);
+        } else if (studiedHeader) {
+          studiedHeader.insertAdjacentElement('afterend', deckCard);
+        } else {
+          container.appendChild(deckCard);
+        }
+      });
     }
-    
-    // Validate cards array
-    if (!Array.isArray(cards) || cards.length === 0) {
-      console.error('Invalid cards data:', cards);
-      alert('No flashcards available for this competency.');
-      return;
-    }
-    
-    // Store the deck data in localStorage for flashcard.html to retrieve
-    const deckData = {
-      name: competency,
-      cards: cards,
-      source: 'missed_questions',
-      timestamp: Date.now()
-    };
-    
-    localStorage.setItem('currentFlashcardDeck', JSON.stringify(deckData));
-    
-    // Redirect to flashcard.html with competency parameter
-    window.location.href = `flashcard.html?deck=${encodeURIComponent(competency)}&source=missed`;
-    
-  } catch (error) {
-    console.error('Error opening flashcard deck:', error);
-    alert('Error loading flashcards. Please try again.');
-  }
-}
 
-function toggleAccordion(button) {
-  const content = button.nextElementSibling;
-  const icon = button.querySelector('.chevron-icon');
-  
-  const isHidden = content.classList.contains('hidden');
-  
-  if (isHidden) {
-    // Open accordion
-    button.classList.add('active');
-    content.classList.remove('hidden');
-    content.style.maxHeight = content.scrollHeight + "px";
-    if (icon) icon.classList.add('rotate');
-  } else {
-    // Close accordion
-    button.classList.remove('active');
-    content.classList.add('hidden');
-    content.style.maxHeight = "0px";
-    if (icon) icon.classList.remove('rotate');
-  }
-  
-  feather.replace();
-}
+    // Render empty state for recently studied
+    function renderEmptyRecentlyStudied() {
+      const studiedHeader = document.querySelector('.studied');
+      if (studiedHeader) {
+        studiedHeader.innerHTML = 'Recently studied <a href="flashcard.html" class="study">See all studied →</a>';
+      }
+    }
+
+    // Open flashcard modal
+    function openFlashcardModal(competency, cards) {
+      try {
+        // Parse cards if they're a string
+        if (typeof cards === 'string') {
+          cards = JSON.parse(cards);
+        }
+
+        // Validate cards array
+        if (!Array.isArray(cards) || cards.length === 0) {
+          console.error('Invalid cards data:', cards);
+          alert('No flashcards available for this competency.');
+          return;
+        }
+
+        // Store the deck data in localStorage for flashcard.html to retrieve
+        const deckData = {
+          name: competency,
+          cards: cards,
+          source: 'missed_questions',
+          timestamp: Date.now()
+        };
+
+        localStorage.setItem('currentFlashcardDeck', JSON.stringify(deckData));
+
+        // Redirect to flashcard.html with competency parameter
+        window.location.href = `flashcard.html?deck=${encodeURIComponent(competency)}&source=missed`;
+
+      } catch (error) {
+        console.error('Error opening flashcard deck:', error);
+        alert('Error loading flashcards. Please try again.');
+      }
+    }
+
+    function toggleAccordion(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.chevron-icon');
+
+      const isHidden = content.classList.contains('hidden');
+
+      if (isHidden) {
+        // Open accordion
+        button.classList.add('active');
+        content.classList.remove('hidden');
+        content.style.maxHeight = content.scrollHeight + "px";
+        if (icon) icon.classList.add('rotate');
+      } else {
+        // Close accordion
+        button.classList.remove('active');
+        content.classList.add('hidden');
+        content.style.maxHeight = "0px";
+        if (icon) icon.classList.remove('rotate');
+      }
+
+      feather.replace();
+    }
 
     function startAssignment(id, type) {
       alert(`Starting ${type} assignment with ID: ${id}`);
       // You can redirect or load another modal here
     }
 
-function toggleCompete() {
-  // Create modal overlay
-  const overlay = document.createElement('div');
-  overlay.style.cssText = `
+    function toggleCompete() {
+      // Create modal overlay
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -773,9 +801,9 @@ function toggleCompete() {
     z-index: 1000;
   `;
 
-  // Create modal content
-  const modal = document.createElement('div');
-  modal.style.cssText = `
+      // Create modal content
+      const modal = document.createElement('div');
+      modal.style.cssText = `
     background: white;
     border-radius: 16px;
     padding: 32px;
@@ -786,7 +814,7 @@ function toggleCompete() {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   `;
 
-  modal.innerHTML = `
+      modal.innerHTML = `
     <button style="
       position: absolute;
       top: 20px;
@@ -967,107 +995,107 @@ function toggleCompete() {
     </div>
   `;
 
-  overlay.appendChild(modal);
-  overlay.className = 'modal-overlay';
-  
-  // Close on overlay click
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) {
-      overlay.remove();
+      overlay.appendChild(modal);
+      overlay.className = 'modal-overlay';
+
+      // Close on overlay click
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.remove();
+        }
+      });
+
+      document.body.appendChild(overlay);
     }
-  });
 
-  document.body.appendChild(overlay);
-}
+    function updateBorderColor(element) {
+      const radio = element.querySelector('input[type="radio"]');
+      if (radio && radio.checked) {
+        element.style.borderColor = '#3B82F6';
+        element.style.backgroundColor = '#EFF6FF';
+      } else {
+        element.style.borderColor = '#E5E7EB';
+        element.style.backgroundColor = 'white';
+      }
+    }
 
-function updateBorderColor(element) {
-  const radio = element.querySelector('input[type="radio"]');
-  if (radio && radio.checked) {
-    element.style.borderColor = '#3B82F6';
-    element.style.backgroundColor = '#EFF6FF';
-  } else {
-    element.style.borderColor = '#E5E7EB';
-    element.style.backgroundColor = 'white';
-  }
-}
+    function selectCompetitionType(labelElement, type) {
+      // Update all labels to default state
+      const allLabels = document.querySelectorAll('label[onclick*="selectCompetitionType"]');
+      allLabels.forEach(label => {
+        label.style.borderColor = '#E5E7EB';
+        label.style.backgroundColor = 'white';
+      });
 
-function selectCompetitionType(labelElement, type) {
-  // Update all labels to default state
-  const allLabels = document.querySelectorAll('label[onclick*="selectCompetitionType"]');
-  allLabels.forEach(label => {
-    label.style.borderColor = '#E5E7EB';
-    label.style.backgroundColor = 'white';
-  });
-  
-  // Highlight selected label
-  labelElement.style.borderColor = '#3B82F6';
-  labelElement.style.backgroundColor = '#EFF6FF';
-  
-  // Enable the start button
-  const startBtn = document.getElementById('startChallengeBtn');
-  startBtn.style.background = '#3B82F6';
-  startBtn.style.cursor = 'pointer';
-  startBtn.style.opacity = '1';
-  startBtn.disabled = false;
-  
-  // Store selected type
-  window.selectedCompetitionType = type;
-}
+      // Highlight selected label
+      labelElement.style.borderColor = '#3B82F6';
+      labelElement.style.backgroundColor = '#EFF6FF';
 
-// Updated start challenge function
-async function startChallengeWithType() {
-  const selectedType = window.selectedCompetitionType;
-  
-  if (!selectedType) {
-    alert('Please select a competition type');
-    return;
-  }
-  
-  // Remove modal
-  document.querySelector('.modal-overlay').remove();
-  
-  // Show loading state
-  showLoadingScreen();
-  
-  try {
-    // Get current user's team and find opponent
-    const { currentTeam, opponentTeam, hasAvailableOpponents } = await findTeamsForCompetition();
-    
-    // Create fullscreen competition page with selected type
-    createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents, selectedType);
-  } catch (error) {
-    console.error('Error starting challenge:', error);
-    // Show error state or fallback
-    createCompetitionPage('Your Team', 'Loading...', false, selectedType);
-  }
-}
+      // Enable the start button
+      const startBtn = document.getElementById('startChallengeBtn');
+      startBtn.style.background = '#3B82F6';
+      startBtn.style.cursor = 'pointer';
+      startBtn.style.opacity = '1';
+      startBtn.disabled = false;
+
+      // Store selected type
+      window.selectedCompetitionType = type;
+    }
+
+    // Updated start challenge function
+    async function startChallengeWithType() {
+      const selectedType = window.selectedCompetitionType;
+
+      if (!selectedType) {
+        alert('Please select a competition type');
+        return;
+      }
+
+      // Remove modal
+      document.querySelector('.modal-overlay').remove();
+
+      // Show loading state
+      showLoadingScreen();
+
+      try {
+        // Get current user's team and find opponent
+        const { currentTeam, opponentTeam, hasAvailableOpponents } = await findTeamsForCompetition();
+
+        // Create fullscreen competition page with selected type
+        createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents, selectedType);
+      } catch (error) {
+        console.error('Error starting challenge:', error);
+        // Show error state or fallback
+        createCompetitionPage('Your Team', 'Loading...', false, selectedType);
+      }
+    }
 
 
-async function startChallenge() {
-  // Remove modal
-  document.querySelector('.modal-overlay').remove();
-  
-  // Show loading state
-  showLoadingScreen();
-  
-  try {
-    // Get current user's team and find opponent
-    const { currentTeam, opponentTeam, hasAvailableOpponents } = await findTeamsForCompetition();
-    
-    // Create fullscreen competition page
-    createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents);
-  } catch (error) {
-    console.error('Error starting challenge:', error);
-    // Show error state or fallback
-    createCompetitionPage('Your Team', 'Loading...', false);
-  }
-}
+    async function startChallenge() {
+      // Remove modal
+      document.querySelector('.modal-overlay').remove();
+
+      // Show loading state
+      showLoadingScreen();
+
+      try {
+        // Get current user's team and find opponent
+        const { currentTeam, opponentTeam, hasAvailableOpponents } = await findTeamsForCompetition();
+
+        // Create fullscreen competition page
+        createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents);
+      } catch (error) {
+        console.error('Error starting challenge:', error);
+        // Show error state or fallback
+        createCompetitionPage('Your Team', 'Loading...', false);
+      }
+    }
 
 
 
-function showLoadingScreen() {
-  const loadingPage = document.createElement('div');
-  loadingPage.style.cssText = `
+    function showLoadingScreen() {
+      const loadingPage = document.createElement('div');
+      loadingPage.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -1080,8 +1108,8 @@ function showLoadingScreen() {
     z-index: 2000;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   `;
-  
-  loadingPage.innerHTML = `
+
+      loadingPage.innerHTML = `
     <div style="text-align: center;">
       <div style="
         font-size: 24px;
@@ -1110,165 +1138,165 @@ function showLoadingScreen() {
       }
     </style>
   `;
-  
-  loadingPage.id = 'loading-page';
-  document.body.appendChild(loadingPage);
-}
 
-async function findTeamsForCompetition() {
-  // Get current user ID (you'll need to implement this based on your auth system)
-  const currentUserId = getCurrentUserId(); // You need to implement this
-  
-  if (!currentUserId) {
-    throw new Error('User not authenticated');
-  }
-  
-  // Get current user's data
-  const currentUserRef = db.collection('users').doc(currentUserId);
-  const currentUserDoc = await currentUserRef.get();
-  
-  if (!currentUserDoc.exists) {
-    throw new Error('User not found');
-  }
-  
-  const currentUserData = currentUserDoc.data();
-  const currentUserCompetitions = currentUserData.competitions;
-  
-  // Check if competitions exists and is an array
-  if (!Array.isArray(currentUserCompetitions)) {
-    throw new Error('User has no competitions or competitions is not an array');
-  }
-  
-  // Filter out mentorCompetition entries and get regular competitions
-  const regularCompetitions = currentUserCompetitions.filter(comp => 
-    typeof comp === 'string' && comp !== 'mentorCompetition'
-  );
-  
-  if (regularCompetitions.length === 0) {
-    throw new Error('User has no regular competitions');
-  }
-  
-  // Use the first competition as current team
-  const currentTeam = regularCompetitions[0];
-  
-  console.log('Current user team:', currentTeam);
-  console.log('Current user competitions:', regularCompetitions);
-  
-  // Get all users to find potential opponents
-  const usersSnapshot = await db.collection('users').get();
-  const availableOpponents = [];
-  
-  usersSnapshot.forEach(doc => {
-    const userData = doc.data();
-    const userId = doc.id;
-    
-    // Skip current user
-    if (userId === currentUserId) return;
-    
-    // Check if user has competitions and it's an array
-    const userCompetitions = userData.competitions;
-    if (!Array.isArray(userCompetitions)) {
-      console.log(`User ${userId} has no competitions array`);
-      return;
+      loadingPage.id = 'loading-page';
+      document.body.appendChild(loadingPage);
     }
-    
-    const userRegularCompetitions = userCompetitions.filter(comp => 
-      typeof comp === 'string' && comp !== 'mentorCompetition'
-    );
-    
-    // Check if user has competitions, is not currently competing, AND is not in the same competition
-    if (userRegularCompetitions.length > 0 && !userData.isActivelyCompeting) {
-      // Case-insensitive check to ensure not same competition
-      const isSameCompetition = regularCompetitions.some(currentComp => 
-        userRegularCompetitions.some(userComp => 
-          currentComp.toLowerCase() === userComp.toLowerCase()
-        )
+
+    async function findTeamsForCompetition() {
+      // Get current user ID (you'll need to implement this based on your auth system)
+      const currentUserId = getCurrentUserId(); // You need to implement this
+
+      if (!currentUserId) {
+        throw new Error('User not authenticated');
+      }
+
+      // Get current user's data
+      const currentUserRef = db.collection('users').doc(currentUserId);
+      const currentUserDoc = await currentUserRef.get();
+
+      if (!currentUserDoc.exists) {
+        throw new Error('User not found');
+      }
+
+      const currentUserData = currentUserDoc.data();
+      const currentUserCompetitions = currentUserData.competitions;
+
+      // Check if competitions exists and is an array
+      if (!Array.isArray(currentUserCompetitions)) {
+        throw new Error('User has no competitions or competitions is not an array');
+      }
+
+      // Filter out mentorCompetition entries and get regular competitions
+      const regularCompetitions = currentUserCompetitions.filter(comp =>
+        typeof comp === 'string' && comp !== 'mentorCompetition'
       );
-      
-      if (!isSameCompetition) {
-        const opponentTeamName = userRegularCompetitions[0];
-        console.log(`Adding opponent: ${userId} with team: ${opponentTeamName}`);
-        availableOpponents.push({
-          userId: userId,
-          teamName: opponentTeamName,
-          userData: userData
+
+      if (regularCompetitions.length === 0) {
+        throw new Error('User has no regular competitions');
+      }
+
+      // Use the first competition as current team
+      const currentTeam = regularCompetitions[0];
+
+      console.log('Current user team:', currentTeam);
+      console.log('Current user competitions:', regularCompetitions);
+
+      // Get all users to find potential opponents
+      const usersSnapshot = await db.collection('users').get();
+      const availableOpponents = [];
+
+      usersSnapshot.forEach(doc => {
+        const userData = doc.data();
+        const userId = doc.id;
+
+        // Skip current user
+        if (userId === currentUserId) return;
+
+        // Check if user has competitions and it's an array
+        const userCompetitions = userData.competitions;
+        if (!Array.isArray(userCompetitions)) {
+          console.log(`User ${userId} has no competitions array`);
+          return;
+        }
+
+        const userRegularCompetitions = userCompetitions.filter(comp =>
+          typeof comp === 'string' && comp !== 'mentorCompetition'
+        );
+
+        // Check if user has competitions, is not currently competing, AND is not in the same competition
+        if (userRegularCompetitions.length > 0 && !userData.isActivelyCompeting) {
+          // Case-insensitive check to ensure not same competition
+          const isSameCompetition = regularCompetitions.some(currentComp =>
+            userRegularCompetitions.some(userComp =>
+              currentComp.toLowerCase() === userComp.toLowerCase()
+            )
+          );
+
+          if (!isSameCompetition) {
+            const opponentTeamName = userRegularCompetitions[0];
+            console.log(`Adding opponent: ${userId} with team: ${opponentTeamName}`);
+            availableOpponents.push({
+              userId: userId,
+              teamName: opponentTeamName,
+              userData: userData
+            });
+          } else {
+            console.log(`Skipping user ${userId} - same competition`);
+          }
+        }
+      });
+
+      console.log('Available opponents found:', availableOpponents.length);
+      console.log('Opponents:', availableOpponents);
+
+      let opponentTeam = 'Waiting for opponents...';
+      let hasAvailableOpponents = availableOpponents.length > 0;
+
+      if (hasAvailableOpponents) {
+        // Select random opponent
+        const randomOpponent = availableOpponents[Math.floor(Math.random() * availableOpponents.length)];
+        opponentTeam = randomOpponent.teamName;
+
+        // Optional: Mark both users as actively competing
+        await Promise.all([
+          currentUserRef.update({ isActivelyCompeting: true }),
+          db.collection('users').doc(randomOpponent.userId).update({ isActivelyCompeting: true })
+        ]);
+      }
+
+      return {
+        currentTeam,
+        opponentTeam,
+        hasAvailableOpponents
+      };
+    }
+
+    function getCurrentUserId() {
+      // Using Firebase Auth to get current user
+      return firebase.auth().currentUser?.uid;
+    }
+
+    async function notifyTeamsReady() {
+      // This function will notify other teams that someone is ready to compete
+      try {
+        // You can implement this by:
+        // 1. Adding a notification to a global notifications collection
+        // 2. Updating a "seeking opponents" status
+        // 3. Sending push notifications to other users
+
+        const currentUserId = getCurrentUserId();
+        const currentUserRef = db.collection('users').doc(currentUserId);
+
+        // Mark user as seeking opponents
+        await currentUserRef.update({
+          seekingOpponents: true,
+          lastSeekingTime: new Date()
         });
-      } else {
-        console.log(`Skipping user ${userId} - same competition`);
+
+        // Add to a global ready queue (optional)
+        await db.collection('readyToCompete').add({
+          userId: currentUserId,
+          timestamp: new Date(),
+          status: 'seeking'
+        });
+
+        alert('Other teams have been notified that you\'re ready to compete!');
+
+      } catch (error) {
+        console.error('Error notifying teams:', error);
+        alert('Failed to notify other teams. Please try again.');
       }
     }
-  });
-  
-  console.log('Available opponents found:', availableOpponents.length);
-  console.log('Opponents:', availableOpponents);
-  
-  let opponentTeam = 'Waiting for opponents...';
-  let hasAvailableOpponents = availableOpponents.length > 0;
-  
-  if (hasAvailableOpponents) {
-    // Select random opponent
-    const randomOpponent = availableOpponents[Math.floor(Math.random() * availableOpponents.length)];
-    opponentTeam = randomOpponent.teamName;
-    
-    // Optional: Mark both users as actively competing
-    await Promise.all([
-      currentUserRef.update({ isActivelyCompeting: true }),
-      db.collection('users').doc(randomOpponent.userId).update({ isActivelyCompeting: true })
-    ]);
-  }
-  
-  return {
-    currentTeam,
-    opponentTeam,
-    hasAvailableOpponents
-  };
-}
 
-function getCurrentUserId() {
-  // Using Firebase Auth to get current user
-  return firebase.auth().currentUser?.uid;
-}
+    function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents) {
+      // Remove loading screen
+      const loadingPage = document.getElementById('loading-page');
+      if (loadingPage) loadingPage.remove();
 
-async function notifyTeamsReady() {
-  // This function will notify other teams that someone is ready to compete
-  try {
-    // You can implement this by:
-    // 1. Adding a notification to a global notifications collection
-    // 2. Updating a "seeking opponents" status
-    // 3. Sending push notifications to other users
-    
-    const currentUserId = getCurrentUserId();
-    const currentUserRef = db.collection('users').doc(currentUserId);
-    
-    // Mark user as seeking opponents
-    await currentUserRef.update({
-      seekingOpponents: true,
-      lastSeekingTime: new Date()
-    });
-    
-    // Add to a global ready queue (optional)
-    await db.collection('readyToCompete').add({
-      userId: currentUserId,
-      timestamp: new Date(),
-      status: 'seeking'
-    });
-    
-    alert('Other teams have been notified that you\'re ready to compete!');
-    
-  } catch (error) {
-    console.error('Error notifying teams:', error);
-    alert('Failed to notify other teams. Please try again.');
-  }
-}
-
-function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents) {
-  // Remove loading screen
-  const loadingPage = document.getElementById('loading-page');
-  if (loadingPage) loadingPage.remove();
-  
-  // Create fullscreen competition page
-  const competePage = document.createElement('div');
-  competePage.style.cssText = `
+      // Create fullscreen competition page
+      const competePage = document.createElement('div');
+      competePage.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -1284,7 +1312,7 @@ function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents)
     overflow: hidden;
   `;
 
-  competePage.innerHTML = `
+      competePage.innerHTML = `
     <div style="
       position: absolute;
       top: 0;
@@ -1453,22 +1481,22 @@ function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents)
     </style>
   `;
 
-  competePage.id = 'compete-page';
-  document.body.appendChild(competePage);
-}
+      competePage.id = 'compete-page';
+      document.body.appendChild(competePage);
+    }
 
 
-function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents, competitionType = 'written') {
-   const typeIcon = competitionTypes[competitionType] || '📚';
-  const typeName = competitionType.charAt(0).toUpperCase() + competitionType.slice(1);
-  
-  // Remove loading screen
-  const loadingPage = document.getElementById('loading-page');
-  if (loadingPage) loadingPage.remove();
-  
-  // Create fullscreen competition page
-  const competePage = document.createElement('div');
-  competePage.style.cssText = `
+    function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents, competitionType = 'written') {
+      const typeIcon = competitionTypes[competitionType] || '📚';
+      const typeName = competitionType.charAt(0).toUpperCase() + competitionType.slice(1);
+
+      // Remove loading screen
+      const loadingPage = document.getElementById('loading-page');
+      if (loadingPage) loadingPage.remove();
+
+      // Create fullscreen competition page
+      const competePage = document.createElement('div');
+      competePage.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -1484,7 +1512,7 @@ function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents,
     overflow: hidden;
   `;
 
-  competePage.innerHTML = `
+      competePage.innerHTML = `
     <div style="
       position: absolute;
       top: 0;
@@ -1671,110 +1699,110 @@ function createCompetitionPage(currentTeam, opponentTeam, hasAvailableOpponents,
     </style>
   `;
 
-  competePage.id = 'compete-page';
-  document.body.appendChild(competePage);
-}
-function closeCompetePage() {
-  const competePage = document.getElementById('compete-page');
-  if (competePage) {
-    competePage.remove();
-  }
-}
+      competePage.id = 'compete-page';
+      document.body.appendChild(competePage);
+    }
+    function closeCompetePage() {
+      const competePage = document.getElementById('compete-page');
+      if (competePage) {
+        competePage.remove();
+      }
+    }
 
-async function viewBracket() {
-  // Close competition page
-  closeCompetePage();
-  
-  // Show loading
-  showLoadingScreen();
-  
-  try {
-    // Get all user pairings for the bracket
-    const pairings = await getAllCompetitionPairings();
-    createBracketView(pairings);
-  } catch (error) {
-    console.error('Error loading bracket:', error);
-    // Remove loading and show error
-    const loadingPage = document.getElementById('loading-page');
-    if (loadingPage) loadingPage.remove();
-    alert('Failed to load bracket. Please try again.');
-  }
-}
+    async function viewBracket() {
+      // Close competition page
+      closeCompetePage();
 
-async function getAllCompetitionPairings() {
-  const usersSnapshot = await db.collection('users').get();
-  const usersByCompetition = {};
-  const pairings = [];
-  
-  // Group users by competition
-  usersSnapshot.forEach(doc => {
-    const userData = doc.data();
-    const userId = doc.id;
-    const userCompetitions = userData.competitions;
-    
-    if (Array.isArray(userCompetitions)) {
-      const regularCompetitions = userCompetitions.filter(comp => 
-        typeof comp === 'string' && comp !== 'mentorCompetition'
-      );
-      
-      if (regularCompetitions.length > 0) {
-        const competition = regularCompetitions[0];
-        if (!usersByCompetition[competition]) {
-          usersByCompetition[competition] = [];
+      // Show loading
+      showLoadingScreen();
+
+      try {
+        // Get all user pairings for the bracket
+        const pairings = await getAllCompetitionPairings();
+        createBracketView(pairings);
+      } catch (error) {
+        console.error('Error loading bracket:', error);
+        // Remove loading and show error
+        const loadingPage = document.getElementById('loading-page');
+        if (loadingPage) loadingPage.remove();
+        alert('Failed to load bracket. Please try again.');
+      }
+    }
+
+    async function getAllCompetitionPairings() {
+      const usersSnapshot = await db.collection('users').get();
+      const usersByCompetition = {};
+      const pairings = [];
+
+      // Group users by competition
+      usersSnapshot.forEach(doc => {
+        const userData = doc.data();
+        const userId = doc.id;
+        const userCompetitions = userData.competitions;
+
+        if (Array.isArray(userCompetitions)) {
+          const regularCompetitions = userCompetitions.filter(comp =>
+            typeof comp === 'string' && comp !== 'mentorCompetition'
+          );
+
+          if (regularCompetitions.length > 0) {
+            const competition = regularCompetitions[0];
+            if (!usersByCompetition[competition]) {
+              usersByCompetition[competition] = [];
+            }
+            usersByCompetition[competition].push({
+              uid: userId,
+              name: userData.name || `User ${userId.slice(0, 6)}`,
+              competition: competition,
+              isActivelyCompeting: userData.isActivelyCompeting || false
+            });
+          }
         }
-        usersByCompetition[competition].push({
-          uid: userId,
-          name: userData.name || `User ${userId.slice(0, 6)}`,
-          competition: competition,
-          isActivelyCompeting: userData.isActivelyCompeting || false
-        });
-      }
-    }
-  });
-  
-  // Create pairings from different competitions
-  const competitions = Object.keys(usersByCompetition);
-  console.log('Competitions found:', competitions);
-  console.log('Users by competition:', usersByCompetition);
-  
-  // Generate all possible matchups between different competitions
-  for (let i = 0; i < competitions.length; i++) {
-    for (let j = i + 1; j < competitions.length; j++) {
-      const comp1 = competitions[i];
-      const comp2 = competitions[j];
-      const users1 = usersByCompetition[comp1];
-      const users2 = usersByCompetition[comp2];
-      
-      // Create pairings between competitions
-      const maxPairs = Math.min(users1.length, users2.length);
-      for (let k = 0; k < maxPairs; k++) {
-        pairings.push({
-          id: `${comp1}-vs-${comp2}-${k}`,
-          team1: {
-            ...users1[k],
-            teamName: comp1
-          },
-          team2: {
-            ...users2[k],
-            teamName: comp2
-          },
-          status: (users1[k].isActivelyCompeting && users2[k].isActivelyCompeting) ? 'active' : 'pending',
-          round: 1
-        });
-      }
-    }
-  }
-  
-  return pairings;
-}
+      });
 
-function createBracketView(pairings) {
-  // Remove loading screen
-  const loadingPage = document.getElementById('loading-page');
-  if (loadingPage) loadingPage.remove();
-  
-  const bracketPage = document.createElement('div');
-  bracketPage.style.cssText = `
+      // Create pairings from different competitions
+      const competitions = Object.keys(usersByCompetition);
+      console.log('Competitions found:', competitions);
+      console.log('Users by competition:', usersByCompetition);
+
+      // Generate all possible matchups between different competitions
+      for (let i = 0; i < competitions.length; i++) {
+        for (let j = i + 1; j < competitions.length; j++) {
+          const comp1 = competitions[i];
+          const comp2 = competitions[j];
+          const users1 = usersByCompetition[comp1];
+          const users2 = usersByCompetition[comp2];
+
+          // Create pairings between competitions
+          const maxPairs = Math.min(users1.length, users2.length);
+          for (let k = 0; k < maxPairs; k++) {
+            pairings.push({
+              id: `${comp1}-vs-${comp2}-${k}`,
+              team1: {
+                ...users1[k],
+                teamName: comp1
+              },
+              team2: {
+                ...users2[k],
+                teamName: comp2
+              },
+              status: (users1[k].isActivelyCompeting && users2[k].isActivelyCompeting) ? 'active' : 'pending',
+              round: 1
+            });
+          }
+        }
+      }
+
+      return pairings;
+    }
+
+    function createBracketView(pairings) {
+      // Remove loading screen
+      const loadingPage = document.getElementById('loading-page');
+      if (loadingPage) loadingPage.remove();
+
+      const bracketPage = document.createElement('div');
+      bracketPage.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -1786,8 +1814,8 @@ function createBracketView(pairings) {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     padding: 20px;
   `;
-  
-  bracketPage.innerHTML = `
+
+      bracketPage.innerHTML = `
     <div style="
       max-width: 1200px;
       margin: 0 auto;
@@ -1847,10 +1875,10 @@ function createBracketView(pairings) {
               border-radius: 20px;
               font-size: 12px;
               font-weight: 600;
-              ${pairing.status === 'active' 
-                ? 'background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: 1px solid #00d4ff;' 
-                : 'background: rgba(255, 165, 0, 0.2); color: #ffa500; border: 1px solid #ffa500;'
-              }
+              ${pairing.status === 'active'
+          ? 'background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: 1px solid #00d4ff;'
+          : 'background: rgba(255, 165, 0, 0.2); color: #ffa500; border: 1px solid #ffa500;'
+        }
             ">${pairing.status === 'active' ? 'LIVE' : 'PENDING'}</div>
             
             <div style="
@@ -1945,52 +1973,52 @@ function createBracketView(pairings) {
       </div>
     </div>
   `;
-  
-  bracketPage.id = 'bracket-page';
-  document.body.appendChild(bracketPage);
-}
 
-function closeBracketView() {
-  const bracketPage = document.getElementById('bracket-page');
-  if (bracketPage) {
-    bracketPage.remove();
-  }
-}
-
-    async function loadIncompleteAssignments() {
-  console.log('Loading incomplete assignments...');
-  const user = firebase.auth().currentUser;
-  const container = document.getElementById('incompleteAssignments');
-  
-  if (!user) {
-    console.log('No user found, waiting for auth...');
-    container.innerHTML = '<p class="empty-msg">Please wait, loading...</p>';
-    return;
-  }
-
-  container.innerHTML = '<p class="empty-msg">Loading assignments...</p>';
-
-  try {
-    const snapshot = await firebase.firestore().collection('assignments')
-      .where('to', '==', user.uid)
-      .where('status', '!=', 'complete')
-      .get();
-
-    console.log('Query returned:', snapshot.size, 'documents');
-
-    if (snapshot.empty) {
-      container.innerHTML = '<p class="empty-msg">No incomplete assignments yet 🎉</p>';
-      return;
+      bracketPage.id = 'bracket-page';
+      document.body.appendChild(bracketPage);
     }
 
-    container.innerHTML = ''; // Clear loading message
+    function closeBracketView() {
+      const bracketPage = document.getElementById('bracket-page');
+      if (bracketPage) {
+        bracketPage.remove();
+      }
+    }
 
-    snapshot.forEach(doc => {
-      const data = doc.data();
-      const card = document.createElement('div');
-      card.className = 'assignment-card';
+    async function loadIncompleteAssignments() {
+      console.log('Loading incomplete assignments...');
+      const user = firebase.auth().currentUser;
+      const container = document.getElementById('incompleteAssignments');
 
-      card.innerHTML = `
+      if (!user) {
+        console.log('No user found, waiting for auth...');
+        container.innerHTML = '<p class="empty-msg">Please wait, loading...</p>';
+        return;
+      }
+
+      container.innerHTML = '<p class="empty-msg">Loading assignments...</p>';
+
+      try {
+        const snapshot = await firebase.firestore().collection('assignments')
+          .where('to', '==', user.uid)
+          .where('status', '!=', 'complete')
+          .get();
+
+        console.log('Query returned:', snapshot.size, 'documents');
+
+        if (snapshot.empty) {
+          container.innerHTML = '<p class="empty-msg">No incomplete assignments yet 🎉</p>';
+          return;
+        }
+
+        container.innerHTML = ''; // Clear loading message
+
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          const card = document.createElement('div');
+          card.className = 'assignment-card';
+
+          card.innerHTML = `
         <div class="assignment-info">
           <h4>${data.title || 'Untitled Assignment'}</h4>
           <p>${data.description || 'No description provided'}</p>
@@ -2002,79 +2030,79 @@ function closeBracketView() {
           Start
         </button>
       `;
-      container.appendChild(card);
+          container.appendChild(card);
+        });
+
+        // Recalculate accordion height after content is loaded
+        const accordion = container.closest('.accordion-content');
+        if (accordion && !accordion.classList.contains('hidden')) {
+          accordion.style.maxHeight = accordion.scrollHeight + "px";
+        }
+
+      } catch (err) {
+        console.error('Error loading assignments:', err);
+        container.innerHTML = '<p class="empty-msg" style="color: #dc2626;">Failed to load assignments. Please try again.</p>';
+      }
+    }
+
+    function startAssignment(id, type) {
+      // redirect or open modal as needed
+      console.log(`Starting assignment ${id} of type ${type}`);
+    }
+
+    // Initialize when DOM is loaded
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Previous card button
+      document.getElementById('prevCard')?.addEventListener('click', () => {
+        if (currentDeck && currentCardIndex > 0) {
+          currentCardIndex--;
+          showCurrentFlashcard();
+        }
+      });
+
+      // Next card button
+      document.getElementById('nextCard')?.addEventListener('click', () => {
+        if (currentDeck && currentCardIndex < currentDeck.cards.length - 1) {
+          currentCardIndex++;
+          showCurrentFlashcard();
+        }
+      });
     });
 
-    // Recalculate accordion height after content is loaded
-    const accordion = container.closest('.accordion-content');
-    if (accordion && !accordion.classList.contains('hidden')) {
-      accordion.style.maxHeight = accordion.scrollHeight + "px";
+    // Rate difficulty (placeholder for future functionality)
+    function rateDifficulty(level) {
+      console.log(`Rated current card as ${level}`);
+      // Could save this rating to Firebase for spaced repetition
     }
 
-  } catch (err) {
-    console.error('Error loading assignments:', err);
-    container.innerHTML = '<p class="empty-msg" style="color: #dc2626;">Failed to load assignments. Please try again.</p>';
-  }
-}
+    // Modified DOMContentLoaded to include flashcard loading
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
 
-   function startAssignment(id, type) {
-    // redirect or open modal as needed
-    console.log(`Starting assignment ${id} of type ${type}`);
-  }
-
-  // Initialize when DOM is loaded
-
-  document.addEventListener('DOMContentLoaded', () => {
-  // Previous card button
-  document.getElementById('prevCard')?.addEventListener('click', () => {
-    if (currentDeck && currentCardIndex > 0) {
-      currentCardIndex--;
-      showCurrentFlashcard();
-    }
-  });
-  
-  // Next card button
-  document.getElementById('nextCard')?.addEventListener('click', () => {
-    if (currentDeck && currentCardIndex < currentDeck.cards.length - 1) {
-      currentCardIndex++;
-      showCurrentFlashcard();
-    }
-  });
-});
-
-// Rate difficulty (placeholder for future functionality)
-function rateDifficulty(level) {
-  console.log(`Rated current card as ${level}`);
-  // Could save this rating to Firebase for spaced repetition
-}
-
-// Modified DOMContentLoaded to include flashcard loading
-document.addEventListener('DOMContentLoaded', () => {
-  feather.replace();
-  
-  // Handle authentication state changes
-  firebase.auth().onAuthStateChanged(user => {
-    if (user) {
-      console.log('User authenticated:', user.uid);
-      loadIncompleteAssignments();
-      loadRecentlyStudiedDecks(); // Add this line
-    } else {
-      console.log('No user, signing in anonymously...');
-      firebase.auth().signInAnonymously().catch(err => {
-        console.error('Anonymous sign-in failed:', err);
+      // Handle authentication state changes
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          console.log('User authenticated:', user.uid);
+          loadIncompleteAssignments();
+          loadRecentlyStudiedDecks(); // Add this line
+        } else {
+          console.log('No user, signing in anonymously...');
+          firebase.auth().signInAnonymously().catch(err => {
+            console.error('Anonymous sign-in failed:', err);
+          });
+        }
       });
-    }
-  });
-});
+    });
 
 
-// Function to show competition type selection after clicking "Compete Now"
-function showCompetitionTypeSelection() {
-  const competePage = document.getElementById('compete-page');
-  
-  // Create overlay on top of competition page
-  const selectionOverlay = document.createElement('div');
-  selectionOverlay.style.cssText = `
+    // Function to show competition type selection after clicking "Compete Now"
+    function showCompetitionTypeSelection() {
+      const competePage = document.getElementById('compete-page');
+
+      // Create overlay on top of competition page
+      const selectionOverlay = document.createElement('div');
+      selectionOverlay.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -2088,7 +2116,7 @@ function showCompetitionTypeSelection() {
     backdrop-filter: blur(10px);
   `;
 
-  selectionOverlay.innerHTML = `
+      selectionOverlay.innerHTML = `
     <div style="
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
       border-radius: 20px;
@@ -2281,130 +2309,130 @@ function showCompetitionTypeSelection() {
     </div>
   `;
 
-  document.body.appendChild(selectionOverlay);
-}
-
-function updateCompTypeBorderColor(element) {
-  const radio = element.querySelector('input[type="radio"]');
-  if (radio && radio.checked) {
-    element.style.borderColor = '#00d4ff';
-    element.style.backgroundColor = 'rgba(0, 212, 255, 0.15)';
-  } else {
-    element.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-    element.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-  }
-}
-
-function selectCompType(labelElement, type) {
-  // Update all labels to default state
-  const allLabels = document.querySelectorAll('label[onclick*="selectCompType"]');
-  allLabels.forEach(label => {
-    label.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-    label.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-  });
-  
-  // Highlight selected label
-  labelElement.style.borderColor = '#00d4ff';
-  labelElement.style.backgroundColor = 'rgba(0, 212, 255, 0.15)';
-  
-  // Enable the start button
-  const startBtn = document.getElementById('startCompBtn');
-  startBtn.style.background = 'linear-gradient(45deg, #00d4ff, #ff0080)';
-  startBtn.style.cursor = 'pointer';
-  startBtn.style.opacity = '1';
-  startBtn.disabled = false;
-  
-  // Store selected type
-  window.selectedCompType = type;
-}
-
-function startSelectedCompetition() {
-  const selectedType = window.selectedCompType;
-  
-  if (!selectedType) {
-    alert('Please select a competition type');
-    return;
-  }
-  
-  // Remove selection overlay
-  document.querySelector('[style*="backdrop-filter"]').remove();
-  
-  // Close the competition page
-  closeCompetePage();
-  
-  // Start the selected competition
-  startCompetitionWithType(selectedType);
-}
-function startCompetitionWithType(type) {
-  // Close the competition page
-  closeCompetePage();
-  
-  switch(type) {
-    case 'written':
-      startWrittenCompetition();
-      break;
-    case 'speaking':
-      startSpeakingCompetition();
-      break;
-    case 'case':
-      startCaseCompetition();
-      break;
-    default:
-      console.error('Unknown competition type:', type);
-  }
-}
-
-// Written Competition - Quiz/Kahoot style
-async function startWrittenCompetition() {
-  const modal = createFullPageModal();
-  
-  // Sample questions - in real app, fetch from Firebase
-  const questions = [
-    {
-      question: "What is the primary purpose of a business plan?",
-      options: [
-        "To secure funding",
-        "To guide business operations", 
-        "To attract customers",
-        "To comply with regulations"
-      ],
-      correct: 1,
-      competency: "Entrepreneurship"
-    },
-    {
-      question: "Which financial statement shows a company's profitability?",
-      options: [
-        "Balance Sheet",
-        "Cash Flow Statement",
-        "Income Statement", 
-        "Statement of Equity"
-      ],
-      correct: 2,
-      competency: "Accounting"
-    },
-    {
-      question: "What does ROI stand for in business?",
-      options: [
-        "Rate of Interest",
-        "Return on Investment",
-        "Risk of Investment", 
-        "Revenue over Income"
-      ],
-      correct: 1,
-      competency: "Finance"
+      document.body.appendChild(selectionOverlay);
     }
-  ];
-  
-  let currentQuestionIndex = 0;
-  let score = 0;
-  let timeLeft = 30;
-  let timer;
-  let answers = [];
-  
-  function showQuestion() {
-    const question = questions[currentQuestionIndex];
-    
-    modal.innerHTML = `
+
+    function updateCompTypeBorderColor(element) {
+      const radio = element.querySelector('input[type="radio"]');
+      if (radio && radio.checked) {
+        element.style.borderColor = '#00d4ff';
+        element.style.backgroundColor = 'rgba(0, 212, 255, 0.15)';
+      } else {
+        element.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        element.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+      }
+    }
+
+    function selectCompType(labelElement, type) {
+      // Update all labels to default state
+      const allLabels = document.querySelectorAll('label[onclick*="selectCompType"]');
+      allLabels.forEach(label => {
+        label.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        label.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+      });
+
+      // Highlight selected label
+      labelElement.style.borderColor = '#00d4ff';
+      labelElement.style.backgroundColor = 'rgba(0, 212, 255, 0.15)';
+
+      // Enable the start button
+      const startBtn = document.getElementById('startCompBtn');
+      startBtn.style.background = 'linear-gradient(45deg, #00d4ff, #ff0080)';
+      startBtn.style.cursor = 'pointer';
+      startBtn.style.opacity = '1';
+      startBtn.disabled = false;
+
+      // Store selected type
+      window.selectedCompType = type;
+    }
+
+    function startSelectedCompetition() {
+      const selectedType = window.selectedCompType;
+
+      if (!selectedType) {
+        alert('Please select a competition type');
+        return;
+      }
+
+      // Remove selection overlay
+      document.querySelector('[style*="backdrop-filter"]').remove();
+
+      // Close the competition page
+      closeCompetePage();
+
+      // Start the selected competition
+      startCompetitionWithType(selectedType);
+    }
+    function startCompetitionWithType(type) {
+      // Close the competition page
+      closeCompetePage();
+
+      switch (type) {
+        case 'written':
+          startWrittenCompetition();
+          break;
+        case 'speaking':
+          startSpeakingCompetition();
+          break;
+        case 'case':
+          startCaseCompetition();
+          break;
+        default:
+          console.error('Unknown competition type:', type);
+      }
+    }
+
+    // Written Competition - Quiz/Kahoot style
+    async function startWrittenCompetition() {
+      const modal = createFullPageModal();
+
+      // Sample questions - in real app, fetch from Firebase
+      const questions = [
+        {
+          question: "What is the primary purpose of a business plan?",
+          options: [
+            "To secure funding",
+            "To guide business operations",
+            "To attract customers",
+            "To comply with regulations"
+          ],
+          correct: 1,
+          competency: "Entrepreneurship"
+        },
+        {
+          question: "Which financial statement shows a company's profitability?",
+          options: [
+            "Balance Sheet",
+            "Cash Flow Statement",
+            "Income Statement",
+            "Statement of Equity"
+          ],
+          correct: 2,
+          competency: "Accounting"
+        },
+        {
+          question: "What does ROI stand for in business?",
+          options: [
+            "Rate of Interest",
+            "Return on Investment",
+            "Risk of Investment",
+            "Revenue over Income"
+          ],
+          correct: 1,
+          competency: "Finance"
+        }
+      ];
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+      let timeLeft = 30;
+      let timer;
+      let answers = [];
+
+      function showQuestion() {
+        const question = questions[currentQuestionIndex];
+
+        modal.innerHTML = `
       <div style="
         display: flex;
         flex-direction: column;
@@ -2513,59 +2541,59 @@ async function startWrittenCompetition() {
         </div>
       </div>
     `;
-    
-    // Start timer
-    startTimer();
-  }
-  
-  function startTimer() {
-    timer = setInterval(() => {
-      timeLeft--;
-      const timerEl = document.getElementById('timer');
-      if (timerEl) {
-        timerEl.textContent = timeLeft;
-        timerEl.style.background = timeLeft <= 10 ? '#ff4757' : '#2ed573';
+
+        // Start timer
+        startTimer();
       }
-      
-      if (timeLeft <= 0) {
+
+      function startTimer() {
+        timer = setInterval(() => {
+          timeLeft--;
+          const timerEl = document.getElementById('timer');
+          if (timerEl) {
+            timerEl.textContent = timeLeft;
+            timerEl.style.background = timeLeft <= 10 ? '#ff4757' : '#2ed573';
+          }
+
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            selectAnswer(-1); // Time up, no answer
+          }
+        }, 1000);
+      }
+
+      window.selectAnswer = function (selectedIndex) {
         clearInterval(timer);
-        selectAnswer(-1); // Time up, no answer
-      }
-    }, 1000);
-  }
-  
-  window.selectAnswer = function(selectedIndex) {
-    clearInterval(timer);
-    const question = questions[currentQuestionIndex];
-    const isCorrect = selectedIndex === question.correct;
-    
-    if (isCorrect) score++;
-    
-    answers.push({
-      question: question.question,
-      selected: selectedIndex >= 0 ? question.options[selectedIndex] : 'Time Up',
-      correct: question.options[question.correct],
-      isCorrect: isCorrect,
-      timeRemaining: timeLeft
-    });
-    
-    // Show answer feedback
-    showAnswerFeedback(isCorrect, question.options[question.correct]);
-    
-    setTimeout(() => {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        timeLeft = 30;
-        showQuestion();
-      } else {
-        showResults();
-      }
-    }, 2000);
-  };
-  
-  function showAnswerFeedback(isCorrect, correctAnswer) {
-    const feedbackOverlay = document.createElement('div');
-    feedbackOverlay.style.cssText = `
+        const question = questions[currentQuestionIndex];
+        const isCorrect = selectedIndex === question.correct;
+
+        if (isCorrect) score++;
+
+        answers.push({
+          question: question.question,
+          selected: selectedIndex >= 0 ? question.options[selectedIndex] : 'Time Up',
+          correct: question.options[question.correct],
+          isCorrect: isCorrect,
+          timeRemaining: timeLeft
+        });
+
+        // Show answer feedback
+        showAnswerFeedback(isCorrect, question.options[question.correct]);
+
+        setTimeout(() => {
+          currentQuestionIndex++;
+          if (currentQuestionIndex < questions.length) {
+            timeLeft = 30;
+            showQuestion();
+          } else {
+            showResults();
+          }
+        }, 2000);
+      };
+
+      function showAnswerFeedback(isCorrect, correctAnswer) {
+        const feedbackOverlay = document.createElement('div');
+        feedbackOverlay.style.cssText = `
       position: fixed;
       top: 0;
       left: 0;
@@ -2577,8 +2605,8 @@ async function startWrittenCompetition() {
       align-items: center;
       z-index: 3000;
     `;
-    
-    feedbackOverlay.innerHTML = `
+
+        feedbackOverlay.innerHTML = `
       <div style="
         text-align: center;
         color: white;
@@ -2597,28 +2625,28 @@ async function startWrittenCompetition() {
         </div>
       </div>
     `;
-    
-    document.body.appendChild(feedbackOverlay);
-    
-    setTimeout(() => {
-      feedbackOverlay.remove();
-    }, 2000);
-  }
-  
-  async function showResults() {
-    // Save results to Firebase (placeholder)
-    const resultData = {
-      userId: firebase.auth().currentUser?.uid,
-      score: score,
-      totalQuestions: questions.length,
-      answers: answers,
-      timestamp: new Date()
-    };
-    
-    // In real app, save to Firebase here
-    console.log('Competition results:', resultData);
-    
-    modal.innerHTML = `
+
+        document.body.appendChild(feedbackOverlay);
+
+        setTimeout(() => {
+          feedbackOverlay.remove();
+        }, 2000);
+      }
+
+      async function showResults() {
+        // Save results to Firebase (placeholder)
+        const resultData = {
+          userId: firebase.auth().currentUser?.uid,
+          score: score,
+          totalQuestions: questions.length,
+          answers: answers,
+          timestamp: new Date()
+        };
+
+        // In real app, save to Firebase here
+        console.log('Competition results:', resultData);
+
+        modal.innerHTML = `
       <div style="
         display: flex;
         flex-direction: column;
@@ -2646,10 +2674,10 @@ async function startWrittenCompetition() {
           margin-bottom: 40px;
           opacity: 0.9;
         ">
-          ${score === questions.length ? 'Perfect Score!' : 
+          ${score === questions.length ? 'Perfect Score!' :
             score >= questions.length * 0.8 ? 'Excellent!' :
-            score >= questions.length * 0.6 ? 'Good Job!' :
-            'Keep Practicing!'}
+              score >= questions.length * 0.6 ? 'Good Job!' :
+                'Keep Practicing!'}
         </div>
         
         <!-- Leaderboard -->
@@ -2728,17 +2756,17 @@ async function startWrittenCompetition() {
         </div>
       </div>
     `;
-  }
-  
-  // Start the quiz
-  showQuestion();
-}
+      }
 
-// Speaking Competition
-function startSpeakingCompetition() {
-  const modal = createFullPageModal();
-  
-  modal.innerHTML = `
+      // Start the quiz
+      showQuestion();
+    }
+
+    // Speaking Competition
+    function startSpeakingCompetition() {
+      const modal = createFullPageModal();
+
+      modal.innerHTML = `
     <div style="
       display: flex;
       flex-direction: column;
@@ -2875,35 +2903,35 @@ function startSpeakingCompetition() {
       </div>
     </div>
   `;
-  
-  // Initialize camera
-  initializeCamera();
-}
 
-async function initializeCaseCamera() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ 
-      video: true, 
-      audio: true 
-    });
-    const video = document.getElementById('case-video');
-    if (video) {
-      video.srcObject = stream;
-      // Store the stream globally so we can access it later
-      window.caseStream = stream;
+      // Initialize camera
+      initializeCamera();
     }
-  } catch (err) {
-    console.error('Error accessing camera:', err);
-    alert('Unable to access camera. Please check permissions.');
-  }
-}
+
+    async function initializeCaseCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+        const video = document.getElementById('case-video');
+        if (video) {
+          video.srcObject = stream;
+          // Store the stream globally so we can access it later
+          window.caseStream = stream;
+        }
+      } catch (err) {
+        console.error('Error accessing camera:', err);
+        alert('Unable to access camera. Please check permissions.');
+      }
+    }
 
 
-// Case Competition
-function startCaseCompetition() {
-  const modal = createFullPageModal();
-  
-  modal.innerHTML = `
+    // Case Competition
+    function startCaseCompetition() {
+      const modal = createFullPageModal();
+
+      modal.innerHTML = `
     <div style="
       display: flex;
       height: 100vh;
@@ -3121,14 +3149,14 @@ function startCaseCompetition() {
       </div>
     </div>
   `;
-  
-  // Initialize camera for case study
-  initializeCaseCamera();
-}
-// Helper function to create full page modal
-function createFullPageModal() {
-  const modal = document.createElement('div');
-  modal.style.cssText = `
+
+      // Initialize camera for case study
+      initializeCaseCamera();
+    }
+    // Helper function to create full page modal
+    function createFullPageModal() {
+      const modal = document.createElement('div');
+      modal.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -3136,126 +3164,126 @@ function createFullPageModal() {
     height: 100%;
     z-index: 2000;
   `;
-  modal.id = 'competition-modal';
-  document.body.appendChild(modal);
-  return modal;
-}
-
-// Camera functions
-async function initializeCamera() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ 
-      video: true, 
-      audio: true 
-    });
-    const video = document.getElementById('video');
-    if (video) {
-      video.srcObject = stream;
+      modal.id = 'competition-modal';
+      document.body.appendChild(modal);
+      return modal;
     }
-  } catch (err) {
-    console.error('Error accessing camera:', err);
-    alert('Unable to access camera. Please check permissions.');
-  }
-}
 
-
-
-let mediaRecorder;
-let recordedChunks = [];
-let recordingTimer;
-let recordingTime = 0;
-let caseStream = null;
-
-function startRecording() {
-  // Check which video element exists
-  const video = document.getElementById('video') || document.getElementById('case-video');
-  const startBtn = document.getElementById('start-recording');
-  const stopBtn = document.getElementById('stop-recording');
-  const timerDisplay = document.getElementById('timer-display');
-  const recordingTimerEl = document.getElementById('recording-timer');
-  
-  if (!video || !video.srcObject) {
-    alert('Camera not initialized. Please refresh and try again.');
-    return;
-  }
-  
-  const stream = video.srcObject;
-  
-  recordedChunks = [];
-  mediaRecorder = new MediaRecorder(stream);
-  
-  mediaRecorder.ondataavailable = function(event) {
-    if (event.data.size > 0) {
-      recordedChunks.push(event.data);
+    // Camera functions
+    async function initializeCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+        const video = document.getElementById('video');
+        if (video) {
+          video.srcObject = stream;
+        }
+      } catch (err) {
+        console.error('Error accessing camera:', err);
+        alert('Unable to access camera. Please check permissions.');
+      }
     }
-  };
-  
-  mediaRecorder.onstop = function() {
-    const blob = new Blob(recordedChunks, { type: 'video/webm' });
-    // Here you would upload to Firebase or process the recording
-    console.log('Recording completed:', blob);
-    
-    // Show different completion screens based on competition type
-    if (document.getElementById('case-video')) {
-      showCaseRecordingComplete();
-    } else {
-      showRecordingComplete();
-    }
-  };
-  
-  mediaRecorder.start();
-  
-  // Update UI
-  if (startBtn) startBtn.style.display = 'none';
-  if (stopBtn) stopBtn.style.display = 'flex';
-  if (timerDisplay) timerDisplay.style.display = 'block';
-  
-  // Start timer
-  recordingTime = 0;
-  recordingTimer = setInterval(() => {
-    recordingTime++;
-    const minutes = Math.floor(recordingTime / 60);
-    const seconds = recordingTime % 60;
-    const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    
-    if (recordingTimerEl) {
-      recordingTimerEl.textContent = timeString;
-    }
-    
-    // Auto-stop at 3 minutes for speaking, 10 minutes for case study
-    const maxTime = document.getElementById('case-video') ? 600 : 180;
-    if (recordingTime >= maxTime) {
-      stopRecording();
-    }
-  }, 1000);
-}
 
-function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-    mediaRecorder.stop();
-  }
-  if (recordingTimer) {
-    clearInterval(recordingTimer);
-  }
-  
-  // Reset UI
-  const startBtn = document.getElementById('start-recording');
-  const stopBtn = document.getElementById('stop-recording');
-  
-  if (startBtn) startBtn.style.display = 'flex';
-  if (stopBtn) stopBtn.style.display = 'none';
-}
 
-// New function specifically for case study recording completion
-function showCaseRecordingComplete() {
-  // Collect all text responses
-  const responses = document.querySelectorAll('textarea');
-  const answers = Array.from(responses).map(textarea => textarea.value);
-  
-  console.log('Case study responses:', answers);
-  
-  const modal = document.getElementById('competition-modal');
-  modal.innerHTML = `
+
+    let mediaRecorder;
+    let recordedChunks = [];
+    let recordingTimer;
+    let recordingTime = 0;
+    let caseStream = null;
+
+    function startRecording() {
+      // Check which video element exists
+      const video = document.getElementById('video') || document.getElementById('case-video');
+      const startBtn = document.getElementById('start-recording');
+      const stopBtn = document.getElementById('stop-recording');
+      const timerDisplay = document.getElementById('timer-display');
+      const recordingTimerEl = document.getElementById('recording-timer');
+
+      if (!video || !video.srcObject) {
+        alert('Camera not initialized. Please refresh and try again.');
+        return;
+      }
+
+      const stream = video.srcObject;
+
+      recordedChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = function (event) {
+        if (event.data.size > 0) {
+          recordedChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = function () {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        // Here you would upload to Firebase or process the recording
+        console.log('Recording completed:', blob);
+
+        // Show different completion screens based on competition type
+        if (document.getElementById('case-video')) {
+          showCaseRecordingComplete();
+        } else {
+          showRecordingComplete();
+        }
+      };
+
+      mediaRecorder.start();
+
+      // Update UI
+      if (startBtn) startBtn.style.display = 'none';
+      if (stopBtn) stopBtn.style.display = 'flex';
+      if (timerDisplay) timerDisplay.style.display = 'block';
+
+      // Start timer
+      recordingTime = 0;
+      recordingTimer = setInterval(() => {
+        recordingTime++;
+        const minutes = Math.floor(recordingTime / 60);
+        const seconds = recordingTime % 60;
+        const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+        if (recordingTimerEl) {
+          recordingTimerEl.textContent = timeString;
+        }
+
+        // Auto-stop at 3 minutes for speaking, 10 minutes for case study
+        const maxTime = document.getElementById('case-video') ? 600 : 180;
+        if (recordingTime >= maxTime) {
+          stopRecording();
+        }
+      }, 1000);
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      if (recordingTimer) {
+        clearInterval(recordingTimer);
+      }
+
+      // Reset UI
+      const startBtn = document.getElementById('start-recording');
+      const stopBtn = document.getElementById('stop-recording');
+
+      if (startBtn) startBtn.style.display = 'flex';
+      if (stopBtn) stopBtn.style.display = 'none';
+    }
+
+    // New function specifically for case study recording completion
+    function showCaseRecordingComplete() {
+      // Collect all text responses
+      const responses = document.querySelectorAll('textarea');
+      const answers = Array.from(responses).map(textarea => textarea.value);
+
+      console.log('Case study responses:', answers);
+
+      const modal = document.getElementById('competition-modal');
+      modal.innerHTML = `
     <div style="
       display: flex;
       flex-direction: column;
@@ -3336,23 +3364,23 @@ function showCaseRecordingComplete() {
       </div>
     </div>
   `;
-}
+    }
 
-function startCaseRecording() {
-  // Similar to startRecording but for case study
-  console.log('Starting case study recording...');
-}
+    function startCaseRecording() {
+      // Similar to startRecording but for case study
+      console.log('Starting case study recording...');
+    }
 
-function submitCaseStudy() {
-  // Collect all responses and submit
-  const responses = document.querySelectorAll('textarea');
-  const answers = Array.from(responses).map(textarea => textarea.value);
-  
-  console.log('Case study responses:', answers);
-  
-  // Show completion screen
-  const modal = document.getElementById('competition-modal');
-  modal.innerHTML = `
+    function submitCaseStudy() {
+      // Collect all responses and submit
+      const responses = document.querySelectorAll('textarea');
+      const answers = Array.from(responses).map(textarea => textarea.value);
+
+      console.log('Case study responses:', answers);
+
+      // Show completion screen
+      const modal = document.getElementById('competition-modal');
+      modal.innerHTML = `
     <div style="
       display: flex;
       flex-direction: column;
@@ -3384,11 +3412,11 @@ function submitCaseStudy() {
       ">Back to Home</button>
     </div>
   `;
-}
+    }
 
-function showRecordingComplete() {
-  const modal = document.getElementById('competition-modal');
-  modal.innerHTML = `
+    function showRecordingComplete() {
+      const modal = document.getElementById('competition-modal');
+      modal.innerHTML = `
     <div style="
       display: flex;
       flex-direction: column;
@@ -3465,92 +3493,92 @@ function showRecordingComplete() {
       </div>
     </div>
   `;
-}
+    }
 
-// Global exit function
-window.exitCompetition = function() {
-  if (confirm('Are you sure you want to exit the competition? Your progress will be lost.')) {
-    closeModal();
-  }
-};
-
-// Global close modal function
-window.closeModal = function() {
-  const modal = document.getElementById('competition-modal');
-  if (modal) {
-    // Stop any ongoing timers
-    if (timer) clearInterval(timer);
-    if (recordingTimer) clearInterval(recordingTimer);
-    
-    // Stop camera streams
-    const videos = modal.querySelectorAll('video');
-    videos.forEach(video => {
-      if (video.srcObject) {
-        video.srcObject.getTracks().forEach(track => track.stop());
+    // Global exit function
+    window.exitCompetition = function () {
+      if (confirm('Are you sure you want to exit the competition? Your progress will be lost.')) {
+        closeModal();
       }
-    });
-    
-    modal.remove();
-  }
-};
-
-// Additional helper functions for Firebase integration
-
-async function saveCompetitionResult(type, data) {
-  try {
-    const user = firebase.auth().currentUser;
-    if (!user) return;
-    
-    const result = {
-      userId: user.uid,
-      competitionType: type,
-      timestamp: new Date(),
-      ...data
     };
-    
-    await db.collection('competitionResults').add(result);
-    console.log('Competition result saved:', result);
-  } catch (error) {
-    console.error('Error saving competition result:', error);
-  }
-}
 
-async function getLeaderboard(competitionType) {
-  try {
-    const snapshot = await db.collection('competitionResults')
-      .where('competitionType', '==', competitionType)
-      .orderBy('score', 'desc')
-      .limit(10)
-      .get();
-    
-    const leaderboard = [];
-    snapshot.forEach(doc => {
-      leaderboard.push(doc.data());
-    });
-    
-    return leaderboard;
-  } catch (error) {
-    console.error('Error getting leaderboard:', error);
-    return [];
-  }
-}
+    // Global close modal function
+    window.closeModal = function () {
+      const modal = document.getElementById('competition-modal');
+      if (modal) {
+        // Stop any ongoing timers
+        if (timer) clearInterval(timer);
+        if (recordingTimer) clearInterval(recordingTimer);
 
-// Enhanced written competition with real Firebase leaderboard
-async function showWrittenResults() {
-  // Save results to Firebase
-  const resultData = {
-    score: score,
-    totalQuestions: questions.length,
-    answers: answers,
-    timestamp: new Date()
-  };
-  
-  await saveCompetitionResult('written', resultData);
-  
-  // Get real leaderboard
-  const leaderboard = await getLeaderboard('written');
-  
-  modal.innerHTML = `
+        // Stop camera streams
+        const videos = modal.querySelectorAll('video');
+        videos.forEach(video => {
+          if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+          }
+        });
+
+        modal.remove();
+      }
+    };
+
+    // Additional helper functions for Firebase integration
+
+    async function saveCompetitionResult(type, data) {
+      try {
+        const user = firebase.auth().currentUser;
+        if (!user) return;
+
+        const result = {
+          userId: user.uid,
+          competitionType: type,
+          timestamp: new Date(),
+          ...data
+        };
+
+        await db.collection('competitionResults').add(result);
+        console.log('Competition result saved:', result);
+      } catch (error) {
+        console.error('Error saving competition result:', error);
+      }
+    }
+
+    async function getLeaderboard(competitionType) {
+      try {
+        const snapshot = await db.collection('competitionResults')
+          .where('competitionType', '==', competitionType)
+          .orderBy('score', 'desc')
+          .limit(10)
+          .get();
+
+        const leaderboard = [];
+        snapshot.forEach(doc => {
+          leaderboard.push(doc.data());
+        });
+
+        return leaderboard;
+      } catch (error) {
+        console.error('Error getting leaderboard:', error);
+        return [];
+      }
+    }
+
+    // Enhanced written competition with real Firebase leaderboard
+    async function showWrittenResults() {
+      // Save results to Firebase
+      const resultData = {
+        score: score,
+        totalQuestions: questions.length,
+        answers: answers,
+        timestamp: new Date()
+      };
+
+      await saveCompetitionResult('written', resultData);
+
+      // Get real leaderboard
+      const leaderboard = await getLeaderboard('written');
+
+      modal.innerHTML = `
     <div style="
       display: flex;
       flex-direction: column;
@@ -3578,10 +3606,10 @@ async function showWrittenResults() {
         margin-bottom: 40px;
         opacity: 0.9;
       ">
-        ${score === questions.length ? 'Perfect Score!' : 
+        ${score === questions.length ? 'Perfect Score!' :
           score >= questions.length * 0.8 ? 'Excellent!' :
-          score >= questions.length * 0.6 ? 'Good Job!' :
-          'Keep Practicing!'}
+            score >= questions.length * 0.6 ? 'Good Job!' :
+              'Keep Practicing!'}
       </div>
       
       <!-- Real Firebase Leaderboard -->
@@ -3641,16 +3669,128 @@ async function showWrittenResults() {
       </div>
     </div>
   `;
-}
+    }
 
-window.backToHome = function() {
-  closeModal();
-  // If you're in a subdirectory, adjust the path accordingly
-  // For example, if you're in /public/home.html, use '../index.html' or the correct path
-  window.location.href = 'home.html'; // Adjust this path as needed
-};
+    window.backToHome = function () {
+      closeModal();
+      // If you're in a subdirectory, adjust the path accordingly
+      // For example, if you're in /public/home.html, use '../index.html' or the correct path
+      window.location.href = 'home.html'; // Adjust this path as needed
+    };
+    // hamburger
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburgerMenu = document.querySelector('.hamburger_menu');
+      const sidebar = document.querySelector('.sidebar');
+      const mainLayout = document.querySelector('.main-layout');
+
+      // Create overlay element
+      const overlay = document.createElement('div');
+      // overlay.className = 'sidebar-overlay';
+      // document.body.appendChild(overlay);
+
+      // Toggle sidebar function
+      function toggleSidebar() {
+        hamburgerMenu.classList.toggle('active');
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+        mainLayout.classList.toggle('sidebar-open');
+
+        // Prevent body scroll when sidebar is open on mobile
+        if (sidebar.classList.contains('active')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Close sidebar function
+      function closeSidebar() {
+        hamburgerMenu.classList.remove('active');
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        mainLayout.classList.remove('sidebar-open');
+        document.body.style.overflow = '';
+      }
+
+      // Hamburger click event
+      if (hamburgerMenu) {
+        hamburgerMenu.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleSidebar();
+        });
+      }
+
+      // Overlay click event - close sidebar
+      overlay.addEventListener('click', closeSidebar);
+
+      // Close sidebar when clicking a nav link on mobile
+      const navLinks = sidebar.querySelectorAll('.nav-icons a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          // Only close on mobile/tablet
+          if (window.innerWidth <= 1024) {
+            closeSidebar();
+          }
+        });
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', function () {
+        // Close sidebar when resizing to desktop
+        if (window.innerWidth > 1024) {
+          closeSidebar();
+        }
+      });
+
+      // Close sidebar on escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+          closeSidebar();
+        }
+      });
+
+      // Prevent clicks inside sidebar from closing it
+      if (sidebar) {
+        sidebar.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      }
+    });
+
+    // Optional: Add swipe gesture support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const sidebar = document.querySelector('.sidebar');
+      const swipeThreshold = 50;
+
+      // Swipe right to open (from left edge)
+      if (touchStartX < 50 && touchEndX - touchStartX > swipeThreshold) {
+        if (!sidebar.classList.contains('active')) {
+          document.querySelector('.hamburger_menu').click();
+        }
+      }
+
+      // Swipe left to close
+      if (touchStartX - touchEndX > swipeThreshold) {
+        if (sidebar.classList.contains('active')) {
+          document.querySelector('.hamburger_menu').click();
+        }
+      }
+    }
+
   </script>
-  
-</body>
-</html>
 
+</body>
+
+</html>

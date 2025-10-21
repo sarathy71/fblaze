@@ -16,22 +16,23 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+    margin-inline: 20px;
 }
 
 .login-container {
   background: #fff;
   border-radius: 14px;
   box-shadow: 0 3px 18px rgba(0,0,0,0.05);
-  border: 1.5px solid #e2e7f1;
-  width: 500px;
-  max-width: 97vw;
-  /* ↓↓ LESS padding ↓↓ */
-  padding: 2.1rem 2rem 2rem 2rem;    /* Increased top/bottom, but still fits 100vh */
-  gap: 1.05rem;   
+  padding: 2.5rem 2.2rem 2.2rem 2.2rem;
+  border: 2px solid #e0e8f0;
+  max-width: 430px;
+  width: 100%;
   display: flex;
+
   flex-direction: column;
-  box-sizing: border-box;
-  overflow: visible;
+  gap: 1.05rem;
+  /* min-width: 320px; */
 }
 
 .login-title {
