@@ -296,6 +296,10 @@
   
   .tabs {
     margin-bottom: 2rem;
+    flex-wrap: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .tabs button {

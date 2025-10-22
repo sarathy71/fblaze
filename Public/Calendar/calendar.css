@@ -302,8 +302,10 @@
     margin: 1.5rem 0;
   }
   @media(max-width:768px){
-    .tabs{
-      display: block;
+    .tab{
+      /* display: block; */
+      font-size: .5em !important;
+      padding: 0.5rem .6rem !important;
     }
   }
   
@@ -448,7 +450,7 @@
     font-size: 3rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    margin-left: -40px;
+    /* margin-left: -40px; */
     margin-top: 2.5rem;
     padding-top: 2.5rem;
     line-height: 1.4; /* Add this */
@@ -679,7 +681,7 @@ form button[type="submit"]:hover {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    padding: 0 2rem;
+    /* padding: 0 2rem; */
     gap: 1rem;
     margin-top: 1rem;
   }

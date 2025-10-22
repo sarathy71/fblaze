@@ -280,7 +280,7 @@ body {
 .content {
   width: 100%;
 
-  padding: 2rem;
+  padding: 1.2rem;
   display: flex;
 }
 .forum-title {
@@ -573,8 +573,11 @@ body {
 }
 @media(max-width:768px){
 .question-tabs.glassmorphic{
-  display: block;
+  /* display: block; */
     border-radius: 10px;
+}
+.question-tabs.glassmorphic .tab{
+  padding: 0.1rem 1rem !important;
 }
 }
 
