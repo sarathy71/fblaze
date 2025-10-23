@@ -304,7 +304,7 @@
   @media(max-width:768px){
     .tab{
       /* display: block; */
-      font-size: .5em !important;
+      font-size: .8em !important;
       padding: 0.5rem .6rem !important;
     }
   }

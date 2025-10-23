@@ -227,7 +227,7 @@ body {
   .sidebar {
     position: fixed;
     left: 0;
-    top: 100px;
+    top: 80px;
     height: 100vh;
     /* z-index: 10000; */
     transform: translateX(-100%);
@@ -265,7 +265,7 @@ body {
 }
 .nav-pill {
   font-size: 0.2em;
-  padding: 0.6rem 0rem !important;
+  padding: 0.6rem .4rem !important;
   text-align: center;
 }
 @media (min-width: 768px) {

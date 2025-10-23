@@ -33,6 +33,7 @@ body {
   gap: 2rem;
   position: fixed;
   top: 60px;
+  z-index: 9000;
   left: 0;
 }
 
@@ -250,7 +251,7 @@ body {
     left: 0;
     top: 60px;
     height: 100vh;
-    z-index: 1000;
+    z-index: 10000;
     transform: translateX(-100%);
     opacity: 0;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
@@ -1220,6 +1221,12 @@ body::after {
   position: relative;
   z-index: 1;
   text-align: center;
+}
+@media(min-width:600px){
+  .section-header-background{
+    width: 81vw;
+
+  }
 }
 
 .modal {
